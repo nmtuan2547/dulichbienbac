@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Xưa &amp; Nay — Văn Hoá &amp; Du Lịch vùng biển Bắc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="xua-nay">
+  <header class="x-nav" id="x-nav">
+    <div class="x-container x-nav-inner">
+      <a href="index.html" class="x-brand">
+        <span class="x-brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2 2 4 2 6 0s4-2 6 0 4 2 6 0" /><path d="M2 15c2 2 4 2 6 0s4-2 6 0 4 2 6 0" /></svg>
+        </span>
+        <span class="x-brand-text">Văn Hoá &amp; Du Lịch vùng biển Bắc</span>
+      </a>
+      <nav class="x-nav-links" aria-label="Điều hướng chính">
+        <a href="index.html">Tổng quan</a>
+        <a href="vung-bien.html">5 Vùng Biển</a>
+        <a href="xua-nay.html" class="is-active">Xưa &amp; Nay</a>
+        <a href="uon-theo-y-ban.html">Uốn theo ý bạn</a>
+        <a href="hoi-ai.html">Hỏi AI</a>
+        <a href="chi-phi.html">Chi phí 2026</a>
+      </nav>
+      <div class="x-nav-right">
+        <button type="button" class="x-link-ghost" id="open-ai-modal-nav">Minh bạch AI</button>
+        <a href="chi-phi.html" class="x-pill x-pill-dark x-pill-sm"><span>Dự toán 2026</span><span aria-hidden="true">→</span></a>
+        <button type="button" class="x-burger" id="x-burger" aria-label="Mở menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="x-mobile-drawer" id="x-mobile-drawer" hidden>
+      <a href="index.html">Tổng quan</a>
+      <a href="vung-bien.html">5 Vùng Biển</a>
+      <a href="xua-nay.html" class="is-active">Xưa &amp; Nay</a>
+      <a href="uon-theo-y-ban.html">Uốn theo ý bạn</a>
+      <a href="hoi-ai.html">Hỏi AI</a>
+      <a href="chi-phi.html">Chi phí 2026</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="x-page-hero">
+      <div class="x-page-hero-bg" aria-hidden="true"></div>
+      <div class="x-page-hero-scrim" aria-hidden="true"></div>
+      <div class="x-container x-page-hero-inner">
+        <div>
+          <span class="x-page-kicker">Chuyên trang 02 • Triển lãm đối chiếu thời gian</span>
+          <h1>Dấu Ấn Biển Bắc: Xưa &amp; Nay</h1>
+          <p>Kéo thanh trượt so sánh diện mạo 5 vùng biển từ thập niên 1906–1994 đến năm 2026, tùy chọn sắc độ nền triển lãm và mở trực tiếp bài ảnh tư liệu gốc.</p>
+        </div>
+        <div class="x-breadcrumb">
+          <a href="index.html">Tổng quan</a><span>/</span><strong>Xưa &amp; Nay</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="x-section x-studio-section">
+      <div class="x-container x-studio-grid">
+        <div class="x-studio-window">
+          <div class="x-studio-topbar">
+            <div class="x-window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="x-studio-tabs" id="x-studio-tabs" role="tablist"></div>
+          </div>
+
+          <div class="x-studio-board" id="x-studio-board">
+            <div class="x-ba-viewport" id="x-ba-viewport">
+              <div class="x-ba-layer x-ba-new">
+                <img id="x-ba-img-new" src="images/quangninh_nay.jpg" alt="Biển hiện đại" />
+                <span class="x-ba-pill x-ba-pill-new" id="x-ba-label-new">NAY (2026)</span>
+              </div>
+              <div class="x-ba-layer x-ba-old" id="x-ba-old-layer">
+                <img id="x-ba-img-old" src="images/quangninh_xua.jpg" alt="Biển xưa" class="x-vintage-sepia" />
+                <div class="x-grain" aria-hidden="true"></div>
+                <span class="x-ba-pill x-ba-pill-old" id="x-ba-label-old">XƯA (1991)</span>
+              </div>
+              <div class="x-ba-handle-wrap" id="x-ba-handle" role="slider" tabindex="0" aria-label="Thanh kéo so sánh Xưa và Nay" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50">
+                <div class="x-ba-bar"></div>
+                <div class="x-ba-knob" aria-hidden="true">‹ ›</div>
+              </div>
+            </div>
+            <div class="x-studio-caption-bar">
+              <strong id="x-studio-headline">Hạ Long – Bãi Cháy (1991 vs Nay)</strong>
+              <span id="x-studio-province">Quảng Ninh</span>
+            </div>
+          </div>
+
+          <div class="x-studio-strip" id="x-studio-strip"></div>
+        </div>
+
+        <div class="x-studio-steps">
+          <div class="x-step-item">
+            <span class="x-step-num">01</span>
+            <h3>Ký ức Xưa &amp; Nay</h3>
+            <p id="x-step-old-summary"></p>
+          </div>
+          <div class="x-step-item">
+            <span class="x-step-num">02</span>
+            <h3>Chọn màu nền triển lãm</h3>
+            <p>Thay đổi sắc độ ánh sáng biển trực tiếp trên khung trình chiếu.</p>
+            <div class="x-swatch-row" id="x-swatch-row"></div>
+          </div>
+          <div class="x-step-item">
+            <span class="x-step-num">03</span>
+            <h3>Diện mạo hôm nay (2026)</h3>
+            <p id="x-step-new-summary"></p>
+          </div>
+          <div class="x-step-item x-step-last">
+            <span class="x-step-num">04</span>
+            <h3>Ghi nguồn tư liệu &amp; Bản quyền</h3>
+            <p class="x-credit-text" id="x-step-credit"></p>
+            <a id="x-step-source-link" href="#" target="_blank" rel="noopener noreferrer" class="x-source-link">Mở bài ảnh tư liệu gốc ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="x-container x-bridge-statement">
+        <p><span class="x-arrow-inline">→</span> Từ những di sản đang có,<br />thành một hành trình không lẫn <span class="x-muted-paren">(với ai).</span></p>
+      </div>
+    </section>
+
+    <!-- All 5 Historical Comparisons Summary -->
+    <section class="x-section" style="background:var(--bg-aqua);border-top:1px solid var(--line)">
+      <div class="x-container">
+        <p class="x-eyebrow">Tổng hợp 5 lát cắt thời gian</p>
+        <h2 class="x-h2">Kho tư liệu đối chiếu 5 vùng biển</h2>
+        <div class="x-timeline-grid" id="x-timeline-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="x-footer">
+    <div class="x-container x-finale">
+      <h2 class="x-finale-title">Trải nghiệm không gian <span class="x-muted-paren">Uốn theo ý bạn.</span></h2>
+      <div class="x-finale-actions">
+        <a href="uon-theo-y-ban.html" class="x-pill x-pill-dark">Mở Uốn theo ý bạn →</a>
+        <a href="vung-bien.html" class="x-pill x-pill-light">Quay lại 5 Vùng Biển</a>
+        <button type="button" class="x-pill x-pill-light" id="open-ai-modal-footer">Minh bạch AI ↗</button>
+      </div>
+    </div>
+    <div class="x-footer-bar">
+      <div class="x-container x-footer-bar-inner">
+        <span><strong>Văn Hoá &amp; Du Lịch vùng biển Bắc</strong> • Chuyên trang Xưa &amp; Nay</span>
+        <span>Dự án dự thi EAUT Web Creative Challenge 2027 – Chủ đề 04</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="x-modal-overlay" id="x-modal" hidden role="dialog" aria-modal="true" aria-labelledby="x-modal-title">
+    <div class="x-modal-card">
+      <div class="x-modal-head">
+        <div><span class="x-modal-kicker" id="x-modal-kicker">Chi tiết</span><h3 id="x-modal-title">Tiêu đề</h3></div>
+        <button type="button" class="x-icon-btn" id="x-modal-close" aria-label="Đóng">×</button>
+      </div>
+      <div class="x-modal-body" id="x-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/coastalData.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

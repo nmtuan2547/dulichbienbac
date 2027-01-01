@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uốn theo ý bạn — Văn Hoá &amp; Du Lịch vùng biển Bắc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="uon-theo-y-ban">
+  <header class="x-nav" id="x-nav">
+    <div class="x-container x-nav-inner">
+      <a href="index.html" class="x-brand">
+        <span class="x-brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2 2 4 2 6 0s4-2 6 0 4 2 6 0" /><path d="M2 15c2 2 4 2 6 0s4-2 6 0 4 2 6 0" /></svg>
+        </span>
+        <span class="x-brand-text">Văn Hoá &amp; Du Lịch vùng biển Bắc</span>
+      </a>
+      <nav class="x-nav-links" aria-label="Điều hướng chính">
+        <a href="index.html">Tổng quan</a>
+        <a href="vung-bien.html">5 Vùng Biển</a>
+        <a href="xua-nay.html">Xưa &amp; Nay</a>
+        <a href="uon-theo-y-ban.html" class="is-active">Uốn theo ý bạn</a>
+        <a href="hoi-ai.html">Hỏi AI</a>
+        <a href="chi-phi.html">Chi phí 2026</a>
+      </nav>
+      <div class="x-nav-right">
+        <button type="button" class="x-link-ghost" id="open-ai-modal-nav">Minh bạch AI</button>
+        <a href="chi-phi.html" class="x-pill x-pill-dark x-pill-sm"><span>Dự toán 2026</span><span aria-hidden="true">→</span></a>
+        <button type="button" class="x-burger" id="x-burger" aria-label="Mở menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="x-mobile-drawer" id="x-mobile-drawer" hidden>
+      <a href="index.html">Tổng quan</a>
+      <a href="vung-bien.html">5 Vùng Biển</a>
+      <a href="xua-nay.html">Xưa &amp; Nay</a>
+      <a href="uon-theo-y-ban.html" class="is-active">Uốn theo ý bạn</a>
+      <a href="hoi-ai.html">Hỏi AI</a>
+      <a href="chi-phi.html">Chi phí 2026</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="x-page-hero">
+      <div class="x-page-hero-bg" aria-hidden="true"></div>
+      <div class="x-page-hero-scrim" aria-hidden="true"></div>
+      <div class="x-container x-page-hero-inner">
+        <div>
+          <span class="x-page-kicker">Chuyên trang 03 • Phòng trưng bày quang học 3D</span>
+          <h1>Uốn theo ý bạn</h1>
+          <p>Tương tác trực tiếp với bộ lọc quang học và không gian 3D thời gian thực: Loè sáng bình minh, Lăng kính đại dương và Uốn sóng mặt nước SVG.</p>
+        </div>
+        <div class="x-breadcrumb">
+          <a href="index.html">Tổng quan</a><span>/</span><strong>Uốn theo ý bạn</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="x-warp-section">
+      <svg class="x-svg-defs" aria-hidden="true">
+        <defs>
+          <filter id="x-wave-filter">
+            <feTurbulence id="x-wave-turb" type="fractalNoise" baseFrequency="0.014 0.026" numOctaves="2" result="noise" />
+            <feDisplacementMap id="x-wave-disp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
+
+      <div class="x-warp-overlay-title">
+        <h2>Uốn theo<br />ý bạn</h2>
+      </div>
+
+      <div class="x-warp-panorama" id="x-warp-panorama"></div>
+
+      <div class="x-warp-controls">
+        <div class="x-dock-pill" id="x-warp-modes" role="group" aria-label="Chế độ hiệu ứng">
+          <button type="button" class="x-dock-btn" data-mode="off">Tắt</button>
+          <button type="button" class="x-dock-btn" data-mode="glow">Loè</button>
+          <button type="button" class="x-dock-btn is-active" data-mode="prism">Lăng kính</button>
+          <button type="button" class="x-dock-btn" data-mode="wave">Uốn</button>
+        </div>
+
+        <div class="x-dock-pill x-dock-slider">
+          <span class="x-dock-lbl">Mức độ</span>
+          <input type="range" id="x-warp-slider" min="0" max="100" value="39" aria-label="Mức độ hiệu ứng" />
+          <strong id="x-warp-val">39%</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="x-footer">
+    <div class="x-container x-finale">
+      <h2 class="x-finale-title">Cần gợi ý lịch trình ngay? <span class="x-muted-paren">Hỏi AI Biển Bắc.</span></h2>
+      <div class="x-finale-actions">
+        <a href="hoi-ai.html" class="x-pill x-pill-dark">Mở Trợ lý Hỏi AI →</a>
+        <a href="chi-phi.html" class="x-pill x-pill-light">Dự toán Chi phí 2026 →</a>
+        <button type="button" class="x-pill x-pill-light" id="open-ai-modal-footer">Minh bạch AI ↗</button>
+      </div>
+    </div>
+    <div class="x-footer-bar">
+      <div class="x-container x-footer-bar-inner">
+        <span><strong>Văn Hoá &amp; Du Lịch vùng biển Bắc</strong> • Chuyên trang Uốn theo ý bạn</span>
+        <span>Dự án dự thi EAUT Web Creative Challenge 2027 – Chủ đề 04</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="x-modal-overlay" id="x-modal" hidden role="dialog" aria-modal="true" aria-labelledby="x-modal-title">
+    <div class="x-modal-card">
+      <div class="x-modal-head">
+        <div><span class="x-modal-kicker" id="x-modal-kicker">Chi tiết</span><h3 id="x-modal-title">Tiêu đề</h3></div>
+        <button type="button" class="x-icon-btn" id="x-modal-close" aria-label="Đóng">×</button>
+      </div>
+      <div class="x-modal-body" id="x-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/coastalData.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vùng Biển Bắc — Hành trình Văn hóa, Ẩm thực &amp; Ký ức Duyên hải Phía Bắc</title>
+  <title>Tổng quan — Văn Hoá &amp; Du Lịch vùng biển Bắc</title>
   <meta name="description"
-    content="Khám phá 5 vùng biển miền Bắc sau sáp nhập hành chính: Quảng Ninh, TP. Hải Phòng, Hưng Yên, Ninh Bình, Thanh Hóa — văn hóa, ẩm thực, ký ức Xưa &amp; Nay và dự toán chi phí 2026." />
+    content="Văn Hoá &amp; Du Lịch vùng biển Bắc: Triển lãm tương tác đa trang khám phá 5 tỉnh/thành ven biển miền Bắc sau sáp nhập, ký ức Xưa &amp; Nay, lễ hội di sản và dự toán chi phí 2025–2026." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -15,688 +15,284 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 
-<body>
-  <!-- Sticky Minimalist Glassmorphic Navbar -->
-  <header class="navbar" id="navbar">
-    <div class="container navbar-inner">
-      <a href="#top" class="brand" aria-label="Vùng Biển Bắc - Trang chủ">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+<body data-page="home">
+  <!-- Shared Navigation Bar -->
+  <header class="x-nav" id="x-nav">
+    <div class="x-container x-nav-inner">
+      <a href="index.html" class="x-brand" aria-label="Văn Hoá &amp; Du Lịch vùng biển Bắc">
+        <span class="x-brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
             stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-            <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-            <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+            <path d="M2 8c2 2 4 2 6 0s4-2 6 0 4 2 6 0" />
+            <path d="M2 15c2 2 4 2 6 0s4-2 6 0 4 2 6 0" />
           </svg>
         </span>
-        <span class="brand-name">Vùng Biển Bắc</span>
+        <span class="x-brand-text">Văn Hoá &amp; Du Lịch vùng biển Bắc</span>
       </a>
 
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="#vung-bien">5 Vùng Biển</a>
-        <a href="#xua-va-nay">Xưa &amp; Nay</a>
-        <a href="#trai-nghiem">Trải Nghiệm</a>
-        <a href="#du-toan">Dự Toán Chi Phí</a>
-        <a href="#hoi-ai">Hỏi AI</a>
+      <nav class="x-nav-links" aria-label="Điều hướng chính">
+        <a href="index.html" class="is-active">Tổng quan</a>
+        <a href="vung-bien.html">5 Vùng Biển</a>
+        <a href="xua-nay.html">Xưa &amp; Nay</a>
+        <a href="uon-theo-y-ban.html">Uốn theo ý bạn</a>
+        <a href="hoi-ai.html">Hỏi AI</a>
+        <a href="chi-phi.html">Ước tính chi phí</a>
       </nav>
 
-      <div class="nav-actions">
-        <a href="#vung-bien" class="pill-btn pill-btn-dark nav-cta">
-          <span>Khám phá ngay</span>
+      <div class="x-nav-right">
+        <button type="button" class="x-link-ghost" id="open-ai-modal-nav">Minh bạch AI</button>
+        <a href="chi-phi.html" class="x-pill x-pill-dark x-pill-sm">
+          <span>Ước tính chi phí</span>
           <span aria-hidden="true">→</span>
         </a>
-        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Mở menu điều hướng"
-          aria-expanded="false">
-          <span></span>
+        <button type="button" class="x-burger" id="x-burger" aria-label="Mở menu" aria-expanded="false">
           <span></span>
           <span></span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-drawer" id="mobile-drawer" hidden>
-      <div class="mobile-drawer-inner">
-        <a href="#vung-bien" class="mobile-link">5 Vùng Biển</a>
-        <a href="#xua-va-nay" class="mobile-link">Xưa &amp; Nay</a>
-        <a href="#trai-nghiem" class="mobile-link">Trải Nghiệm</a>
-        <a href="#du-toan" class="mobile-link">Dự Toán Chi Phí</a>
-        <a href="#hoi-ai" class="mobile-link">Hỏi AI</a>
-        <a href="#vung-bien" class="pill-btn pill-btn-dark mobile-cta">Khám phá ngay →</a>
-      </div>
+    <div class="x-mobile-drawer" id="x-mobile-drawer" hidden>
+      <a href="index.html" class="is-active">Tổng quan</a>
+      <a href="vung-bien.html">5 Vùng Biển</a>
+      <a href="xua-nay.html">Xưa &amp; Nay</a>
+      <a href="uon-theo-y-ban.html">Uốn theo ý bạn</a>
+      <a href="hoi-ai.html">Hỏi AI</a>
+      <a href="chi-phi.html">Chi phí 2026</a>
     </div>
   </header>
 
   <main>
-    <!-- ============================================================
-         SECTION 1: HERO WITH 3D SCATTERED FLOATING CARDS
-         ============================================================ -->
-    <section class="hero" id="top">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
+    <!-- ======================================================================
+         HERO COVER WITH VỊNH HẠ LONG IMAGE FROM 1.DOCX
+         ====================================================================== -->
+    <section class="x-hero" id="top">
+      <div class="x-hero-cover-bg" aria-hidden="true">
+        <img src="images/hero_halong_cover.jpg"
+          alt="Ảnh bìa Vịnh Hạ Long với núi đá vôi xanh biếc và thuyền buồm nâu truyền thống" />
+        <div class="x-hero-cover-scrim"></div>
+      </div>
 
-      <!-- 3D Scattered Floating Cards (rendered by js/app.js) -->
-      <div class="hero-floating-layer" id="hero-floating-layer" aria-hidden="true"></div>
+      <div class="x-hero-scatter" id="x-hero-scatter" aria-hidden="true"></div>
 
-      <div class="container hero-shell">
-        <div class="hero-top-bar">
-          <span class="micro-pill">
-            <i class="micro-dot"></i>
-            EAUT Web Creative Challenge 2027 • Chủ đề 04
-          </span>
-          <span class="micro-pill hide-sm">
-            Địa giới hành chính mới • 5 Tỉnh/Thành ven biển
-          </span>
-        </div>
-
-        <div class="hero-center">
-          <div class="hero-headline-split">
-            <h1 class="hero-title-left">Vùng biển</h1>
-            <p class="hero-title-right">
-              phía Bắc <span class="hero-title-muted">(xưa &amp; nay)</span>
-            </p>
-          </div>
-
-          <div class="hero-cta-row">
-            <a href="#vung-bien" class="pill-btn pill-btn-dark pill-btn-lg">
-              <span>Bắt đầu hành trình 5 tỉnh</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a href="#xua-va-nay" class="pill-btn pill-btn-light pill-btn-lg">
-              <span>So sánh ký ức Xưa &amp; Nay</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-bottom-bar">
-          <p class="hero-caption">
-            5 vùng duyên hải • Văn hóa truyền thống • Ẩm thực • Ký ức Xưa &amp; Nay
+      <div class="x-container x-hero-shell">
+        <div class="x-hero-split">
+          <h1 class="x-hero-left">
+            Văn Hoá &amp;<br />
+            Du Lịch
+          </h1>
+          <p class="x-hero-right">
+            vùng biển Bắc<br />
+            <span class="x-muted-paren">(xưa &amp; nay)</span>
           </p>
-          <p class="hero-hint">Di chuyển chuột để trải nghiệm chiều sâu 3D</p>
+        </div>
+
+        <div class="x-hero-cta-bar">
+          <a href="vung-bien.html" class="x-pill x-pill-light">
+            <span>Khám phá 5 Vùng Biển</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="xua-nay.html" class="x-pill x-pill-glass">
+            <span>Mở Studio Xưa &amp; Nay</span>
+          </a>
+          <a href="chi-phi.html" class="x-pill x-pill-glass">
+            <span>Dự toán Chi phí 2026</span>
+          </a>
+        </div>
+
+        <div class="x-hero-bottom">
+          <div class="x-micro-note">
+            <strong>5 tỉnh/thành ven biển miền Bắc sau sáp nhập</strong><br />
+            Quảng Ninh • TP. Hải Phòng • Hưng Yên • Ninh Bình • Thanh Hóa.
+          </div>
+          <div class="x-micro-note">
+            <strong>Di sản ngàn năm, ẩm thực &amp; bảng giá 2025–2026</strong><br />
+            Mỗi chuyên mục được phát triển thành một trang trải nghiệm riêng biệt.
+          </div>
+          <div class="x-micro-stat">
+            <span>6 trang chuyên đề • 15+ bãi biển</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         SECTION 2: 3D CYLINDRICAL RING + TILTED ISOMETRIC GRID
-         ============================================================ -->
-    <section class="section section-canvas border-top-hairline" id="bo-suu-tap">
-      <div class="container">
-        <div class="section-head-split">
-          <div>
-            <p class="kicker">Bộ sưu tập 360° • 10 Góc nhìn Duyên hải</p>
-            <h2 class="heading-xl">Vòng xoay ký ức vịnh Bắc Bộ</h2>
-          </div>
+    <!-- ======================================================================
+         QUICK PORTAL TO ALL 5 DEDICATED PAGES
+         ====================================================================== -->
+    <section class="x-section x-portal-section">
+      <div class="x-container">
+        <p class="x-eyebrow">Hệ Sinh Thái 6 Trang Chuyên Đề Đồng Bộ</p>
+        <h2 class="x-h2">Chọn không gian bạn muốn khám phá</h2>
 
-          <div class="ring-controls">
-            <button type="button" class="icon-circle-btn" id="ring-prev" aria-label="Xoay sang trái">‹</button>
-            <button type="button" class="icon-circle-btn" id="ring-toggle" aria-label="Tạm dừng xoay">❚❚</button>
-            <button type="button" class="icon-circle-btn" id="ring-next" aria-label="Xoay sang phải">›</button>
-          </div>
+        <div class="x-portal-grid">
+          <a href="vung-bien.html" class="x-portal-card">
+            <div>
+              <span class="x-portal-num">TRANG 01</span>
+              <h3>5 Vùng Biển</h3>
+              <p>Hồ sơ chi tiết Quảng Ninh, Hải Phòng, Hưng Yên, Ninh Bình, Thanh Hóa cùng 4 trụ cột văn hóa &amp; ẩm
+                thực.</p>
+            </div>
+            <span class="x-portal-go">Mở trang 5 Vùng Biển →</span>
+          </a>
+
+          <a href="xua-nay.html" class="x-portal-card">
+            <div>
+              <span class="x-portal-num">TRANG 02</span>
+              <h3>Xưa &amp; Nay</h3>
+              <p>Studio kéo trượt so sánh 5 lát cắt lịch sử (Hạ Long 1991, Đồ Sơn >100 năm, Cô Tô 1994, Hải Lý, Sầm Sơn
+                1906).</p>
+            </div>
+            <span class="x-portal-go">Mở Studio Xưa &amp; Nay →</span>
+          </a>
+
+          <a href="uon-theo-y-ban.html" class="x-portal-card">
+            <div>
+              <span class="x-portal-num">TRANG 03</span>
+              <h3>Uốn theo ý bạn</h3>
+              <p>Triển lãm thị giác toàn màn hình tương tác 4 chế độ quang học 3D &amp; hiệu ứng uốn sóng SVG.</p>
+            </div>
+            <span class="x-portal-go">Trải nghiệm ngay →</span>
+          </a>
+
+          <a href="hoi-ai.html" class="x-portal-card">
+            <div>
+              <span class="x-portal-num">TRANG 04</span>
+              <h3>Hỏi AI Biển Bắc</h3>
+              <p>Trợ lý văn hóa &amp; lịch trình thông minh đồng bộ trực tiếp với vòng ảnh 3D xoay tròn.</p>
+            </div>
+            <span class="x-portal-go">Nhắn một câu ngay →</span>
+          </a>
+
+          <a href="chi-phi.html" class="x-portal-card">
+            <div>
+              <span class="x-portal-num">TRANG 05</span>
+              <h3>Chi phí 2026</h3>
+              <p>Bộ dự toán 7 tuyến biển (1–20 người, 8 vé tàu/cáp treo) và bảng giá tham khảo đầy đủ 2025–2026.</p>
+            </div>
+            <span class="x-portal-go">Tính ngân sách ngay →</span>
+          </a>
         </div>
       </div>
+    </section>
 
-      <!-- Part A: 3D Cylindrical Ring -->
-      <div class="ring-viewport" id="ring-viewport">
-        <div class="ring-spinner" id="ring-spinner"></div>
+    <!-- ======================================================================
+         3D CYLINDRICAL RING + ISOMETRIC DIAGONAL WALL
+         ====================================================================== -->
+    <section class="x-section x-ring-section">
+      <div class="x-ring-stage" id="x-ring-stage">
+        <div class="x-ring-cylinder" id="x-ring-cylinder"></div>
       </div>
-      <p class="ring-hint">Kéo ngang hoặc di chuột vào vòng xoay để dừng xem từng khung hình</p>
+      <div class="x-ring-toolbar">
+        <button type="button" class="x-icon-btn" id="ring-prev" aria-label="Xoay trái">‹</button>
+        <button type="button" class="x-icon-btn" id="ring-pause" aria-label="Tạm dừng">❚❚</button>
+        <button type="button" class="x-icon-btn" id="ring-next" aria-label="Xoay phải">›</button>
+        <span class="x-ring-caption">Kéo ngang hoặc dùng nút điều khiển để xoay 12 góc nhìn duyên hải Bắc Bộ</span>
+      </div>
 
-      <!-- Part B: Diagonal Isometric Masonry Split -->
-      <div class="container iso-split">
-        <div class="iso-stage">
-          <div class="iso-grid" id="iso-grid"></div>
+      <div class="x-container x-iso-split">
+        <div class="x-iso-wall-wrap">
+          <div class="x-iso-wall" id="x-iso-wall"></div>
         </div>
 
-        <div class="iso-copy">
-          <p class="kicker">Bản đồ Địa giới Mới 2025–2026</p>
-          <h3 class="heading-lg">Bắt đầu từ những con sóng thật</h3>
-          <p class="body-lead">
-            Sau bước chuyển mình sáp nhập địa giới hành chính, dải duyên hải phía Bắc kết nối thành
-            <strong>5 tỉnh, thành phố ven biển</strong> giàu bản sắc: Quảng Ninh giữ trọn kỳ quan vịnh đảo;
-            TP. Hải Phòng mở rộng cùng Hải Dương; Hưng Yên nối liền bãi ngang Thái Bình; Ninh Bình ôm trọn
-            cánh đồng muối Nam Định – Hà Nam; và Thanh Hóa tiếp mạch cụm biển quen thuộc của du khách miền Bắc.
+        <div class="x-iso-copy">
+          <p class="x-eyebrow">Hồ Sơ Nghiên Cứu 5 Tỉnh • 2025–2026</p>
+          <h2 class="x-h2">
+            Bắt đầu từ<br />
+            những con sóng thật
+          </h2>
+          <p class="x-copy-p">
+            Mỗi tỉnh ven biển mang một chiều sâu di sản riêng theo địa giới hành chính mới: từ Trà Cổ – Hạ Long – Cô Tô,
+            Đồ Sơn – Cát Bà, chòi canh ngao Đồng Châu – Cồn Đen, Nhà thờ đổ Hải Lý – Thịnh Long đến Sầm Sơn – Bãi Đông.
           </p>
-          <p class="body-muted">
-            Mỗi khung hình không chỉ là điểm check-in, mà là câu chuyện về nghề muối, chòi canh ngao,
-            lễ hội cầu ngư và mặt bằng chi phí minh bạch năm 2026.
+          <p class="x-copy-p x-copy-soft">
+            Toàn bộ dữ liệu được biên tập đồng bộ từ nguồn báo chí chính thống, di sản phi vật thể quốc gia và mặt bằng
+            chi phí thực tế 2025–2026.
           </p>
-          <a href="#vung-bien" class="pill-btn pill-btn-dark">
-            <span>Xem hành trình 5 tỉnh</span>
+          <a href="vung-bien.html" class="x-pill x-pill-dark">
+            <span>Khám phá chi tiết 5 vùng biển</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         SECTION 3: INTERACTIVE VERTICAL STEPPER + LIVE PREVIEW STAGE
-         ============================================================ -->
-    <section class="section section-white border-top-hairline" id="vung-bien">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">05 Vùng Duyên Hải Sau Sáp Nhập</p>
-          <h2 class="heading-xl">Chọn một vùng biển để khám phá chiều sâu</h2>
+    <!-- ======================================================================
+         3D MULTI-DEVICE SHOWCASE
+         ====================================================================== -->
+    <section class="x-section x-device-section">
+      <div class="x-container x-device-grid">
+        <div class="x-device-left">
+          <p class="x-eyebrow">Responsive Đa Thiết Bị</p>
+          <h2 class="x-h2">
+            Đẹp trên<br />
+            <span class="x-arrow-inline">→</span> mọi máy
+          </h2>
         </div>
 
-        <div class="stepper-layout">
-          <div class="stepper-list" id="province-stepper-list" role="tablist" aria-label="Danh sách 5 vùng biển"></div>
-          <div class="stepper-stage-wrap">
-            <div class="stepper-stage" id="province-stage" aria-live="polite"></div>
+        <div class="x-device-center">
+          <div class="x-phone-edge x-phone-edge-l" aria-hidden="true"></div>
+          <div class="x-phone-main">
+            <div class="x-phone-island"></div>
+            <div class="x-phone-header">
+              <strong>Biển Bắc 2026</strong>
+              <span>Cuộn thử ↓</span>
+            </div>
+            <div class="x-phone-feed" id="x-phone-feed"></div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 4: KINETIC MARQUEE & FANNED HERITAGE CARDS
-         ============================================================ -->
-    <section class="section section-marquee border-top-hairline">
-      <div class="container text-center marquee-head">
-        <p class="kicker">Lễ hội &amp; Bản sắc Truyền thống</p>
-        <h2 class="heading-lg">5 Di sản văn hóa biển tiêu biểu</h2>
-        <p class="body-small">Di chuột hoặc chạm vào bộ thẻ để xòe quạt khám phá từng câu chuyện</p>
-      </div>
-
-      <!-- Oversized Kinetic Marquee Background -->
-      <div class="marquee-backdrop" aria-hidden="true">
-        <div class="marquee-track">
-          <span>Không chỉ là bãi tắm • Là di sản ngàn năm • Là vị mặn làng chài •&nbsp;</span>
-          <span>Không chỉ là bãi tắm • Là di sản ngàn năm • Là vị mặn làng chài •&nbsp;</span>
-          <span>Không chỉ là bãi tắm • Là di sản ngàn năm • Là vị mặn làng chài •&nbsp;</span>
-          <span>Không chỉ là bãi tắm • Là di sản ngàn năm • Là vị mặn làng chài •&nbsp;</span>
-        </div>
-      </div>
-
-      <!-- Desktop 3D Fanned Stack + Mobile Touch Strip -->
-      <div class="heritage-fan-stage" id="heritage-fan-stage"></div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 5: INTERACTIVE "XƯA & NAY" COMPARISON STUDIO (01–04)
-         ============================================================ -->
-    <section class="section section-white border-top-hairline" id="xua-va-nay">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Studio Đối Chiếu Thời Gian</p>
-          <h2 class="heading-xl">Ký ức biển Bắc: Xưa &amp; Nay</h2>
+          <div class="x-phone-edge x-phone-edge-r" aria-hidden="true"></div>
         </div>
 
-        <div class="studio-layout">
-          <!-- Left: Dark Framed Interactive Canvas -->
-          <div class="studio-canvas-card" id="studio-canvas-card">
-            <div class="studio-top-meta">
-              <span id="studio-spot-title" class="studio-spot-title">Đồ Sơn • TP. Hải Phòng</span>
-              <span class="studio-mood-chip">
-                <i id="studio-mood-dot" class="mood-dot-mini"></i>
-                <span id="studio-mood-name">Nắng sớm</span>
-              </span>
-            </div>
-
-            <div class="compare-frame" id="compare-frame">
-              <div class="compare-layer compare-new">
-                <img id="compare-img-new" src="images/haiphong_nay.jpg" alt="Biển hiện đại" />
-                <div class="compare-tint" id="compare-tint"></div>
-                <span class="era-badge era-badge-new" id="compare-badge-new">Đất Cảng &amp; Cát Bà 2026</span>
-              </div>
-
-              <div class="compare-layer compare-old" id="compare-old-layer">
-                <img id="compare-img-old" src="images/haiphong_xua.jpg" alt="Biển xưa" class="vintage-archival" />
-                <div class="archival-grain" aria-hidden="true"></div>
-                <span class="era-badge era-badge-old" id="compare-badge-old">Thập niên 1920 – Tư liệu Đồ Sơn</span>
-              </div>
-
-              <div class="compare-divider" id="compare-divider" role="slider" tabindex="0"
-                aria-label="Thanh kéo so sánh ảnh Biển Xưa và Biển Nay" aria-valuemin="4" aria-valuemax="96"
-                aria-valuenow="50">
-                <div class="compare-line"></div>
-                <div class="compare-handle" aria-hidden="true">‹ ›</div>
-              </div>
-            </div>
-
-            <div class="studio-spot-pills" id="studio-spot-pills"></div>
-          </div>
-
-          <!-- Right: Numbered Editorial Steps 01–04 -->
-          <div class="studio-steps">
-            <div class="studio-step">
-              <div class="step-title-row">
-                <span class="step-num">01</span>
-                <h3>Ký ức Xưa &amp; Nay</h3>
-              </div>
-              <p class="step-desc">
-                Kéo thanh trượt sang trái hoặc phải để đối chiếu diện mạo duyên hải miền Bắc qua gần
-                một thế kỷ — từ tư liệu ảnh phim cổ đến không gian biển đảo hiện đại năm 2026.
-              </p>
-            </div>
-
-            <div class="studio-step">
-              <div class="step-title-row">
-                <span class="step-num">02</span>
-                <h3>Sắc độ biển cả</h3>
-              </div>
-              <div class="step-indent">
-                <p class="step-desc-tight">
-                  Chọn khung giờ ánh sáng để thay đổi trực tiếp bầu không khí của khung triển lãm:
-                </p>
-                <div class="mood-swatches" id="mood-swatches"></div>
-                <p class="mood-active-note">
-                  Đang áp dụng: <strong id="mood-active-subtitle">Bình minh vàng nhạt 5:30</strong>
-                </p>
-              </div>
-            </div>
-
-            <div class="studio-step">
-              <div class="step-title-row">
-                <span class="step-num">03</span>
-                <h3 id="studio-story-heading">Câu chuyện bản địa — Đồ Sơn</h3>
-              </div>
-              <p class="step-desc" id="studio-story-text"></p>
-            </div>
-
-            <div class="studio-step studio-step-last">
-              <div class="step-title-row">
-                <span class="step-num">04</span>
-                <h3>Tôn trọng bản quyền</h3>
-              </div>
-              <div class="step-indent credit-stack">
-                <p><strong>Ảnh Xưa:</strong> <span id="studio-credit-old"></span></p>
-                <p><strong>Ảnh Nay:</strong> <span id="studio-credit-new"></span></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 6: INTERACTIVE VISUAL DISTORTION PLAYGROUND
-         ============================================================ -->
-    <section class="section section-obsidian" id="trai-nghiem">
-      <!-- Dynamic SVG Turbulence Filter for "Uốn sóng" mode -->
-      <svg class="svg-hidden-defs" aria-hidden="true">
-        <defs>
-          <filter id="coastal-wave-filter">
-            <feTurbulence id="wave-turbulence" type="fractalNoise" baseFrequency="0.014 0.028" numOctaves="2"
-              result="noise" />
-            <feDisplacementMap id="wave-displacement" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R"
-              yChannelSelector="G" />
-          </filter>
-        </defs>
-      </svg>
-
-      <div class="container">
-        <div class="section-head-split dark-head">
-          <div>
-            <p class="kicker kicker-dark">Triển Lãm Thị Giác Tương Tác</p>
-            <h2 class="heading-xl text-white">Cảm nhận theo ý bạn</h2>
-          </div>
-          <p class="playground-sub">
-            Thử biến đổi góc nhìn biển Bắc qua các chế độ quang học thời gian thực — từ ánh sáng
-            bình minh đến hiệu ứng lăng kính và mặt nước uốn sóng 3D.
+        <div class="x-device-right">
+          <p class="x-copy-p">
+            Xem trên máy tính, máy tính bảng, điện thoại đều đồng nhất tông xanh biển sáng rõ ràng.
+          </p>
+          <p class="x-copy-p x-copy-soft">
+            Tra cứu nhanh lễ hội, đặc sản và dự toán chi phí ngay trong suốt hành trình di chuyển.
           </p>
         </div>
-
-        <div class="playground-grid" id="playground-grid"></div>
-      </div>
-
-      <!-- Floating Glassmorphic Control Pill Bar -->
-      <div class="playground-dock-wrap">
-        <div class="playground-dock">
-          <div class="dock-modes" id="dock-modes" role="group" aria-label="Chế độ hiệu ứng quang học">
-            <button type="button" class="dock-btn" data-mode="off">Tắt</button>
-            <button type="button" class="dock-btn" data-mode="glow">Loè sáng</button>
-            <button type="button" class="dock-btn is-active" data-mode="prism">Lăng kính</button>
-            <button type="button" class="dock-btn" data-mode="wave">Uốn sóng</button>
-          </div>
-
-          <div class="dock-slider-wrap">
-            <label for="effect-intensity" class="dock-label">
-              Mức độ: <strong id="effect-intensity-val">55%</strong>
-            </label>
-            <input type="range" id="effect-intensity" class="swiss-range" min="0" max="100" value="55" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 7: INTERACTIVE AI CONCIERGE
-         ============================================================ -->
-    <section class="section section-canvas border-top-hairline" id="hoi-ai">
-      <div class="container">
-        <div class="section-head wide-head">
-          <p class="kicker">Trợ Lý Văn Hóa &amp; Lịch Trình Thông Minh</p>
-          <h2 class="heading-xl">Hỏi một câu → Vùng Biển Bắc gợi ý ngay</h2>
-        </div>
-
-        <div class="ai-layout">
-          <!-- Left: Clean Chat UI -->
-          <div class="chat-card">
-            <div class="chat-card-header">
-              <div class="chat-id">
-                <span class="chat-avatar" aria-hidden="true">✦</span>
-                <div>
-                  <h3>Trợ lý Vùng Biển Bắc AI</h3>
-                  <p>Dữ liệu chuẩn hóa 5 tỉnh • Xử lý trực tiếp tại trình duyệt</p>
-                </div>
-              </div>
-              <span class="status-pill"><i class="status-dot"></i> Sẵn sàng</span>
-            </div>
-
-            <div class="chat-log thin-scroll" id="chat-log" aria-live="polite"></div>
-
-            <div class="chat-chips-wrap">
-              <p class="chips-caption">Gợi ý câu hỏi nhanh:</p>
-              <div class="chat-chips" id="chat-chips">
-                <button type="button" class="prompt-chip" data-query="Lịch trình Cô Tô 3N2Đ hết bao nhiêu?">
-                  Lịch trình Cô Tô 3N2Đ hết bao nhiêu?
-                </button>
-                <button type="button" class="prompt-chip" data-query="Đi biển nào gần Hà Nội, giá bình dân?">
-                  Đi biển nào gần Hà Nội, giá bình dân?
-                </button>
-                <button type="button" class="prompt-chip" data-query="Đặc sản nhất định phải thử ở Hải Phòng?">
-                  Đặc sản nhất định phải thử ở Hải Phòng?
-                </button>
-                <button type="button" class="prompt-chip" data-query="Gợi ý lễ hội biển đặc sắc">
-                  Gợi ý lễ hội biển đặc sắc
-                </button>
-              </div>
-            </div>
-
-            <form class="chat-input-bar" id="chat-form">
-              <input type="text" id="chat-input" placeholder="Nhập câu hỏi về Cô Tô, Hải Phòng, Đồng Châu, chi phí..."
-                autocomplete="off" />
-              <button type="submit" class="chat-send-btn" aria-label="Gửi câu hỏi">→</button>
-            </form>
-          </div>
-
-          <!-- Right: Live Synced Visual Preview + 3D Curved Ribbon -->
-          <div class="ai-preview-card">
-            <div class="ribbon-stage">
-              <div class="ribbon-orbit" id="ai-ribbon-orbit"></div>
-              <div class="ribbon-fade" aria-hidden="true"></div>
-            </div>
-
-            <div class="ai-itinerary-box" id="ai-itinerary-box" aria-live="polite"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 8: 3D MULTI-DEVICE MOBILE SHOWCASE
-         ============================================================ -->
-    <section class="section section-white border-top-hairline" id="da-thiet-bi">
-      <div class="container">
-        <div class="text-center device-head">
-          <p class="kicker">Thiết kế Chuẩn Di Động • Tương tác Một Chạm</p>
-          <h2 class="heading-xl">Đẹp trên → mọi máy</h2>
-          <p class="body-muted device-sub">
-            Dù đang ngồi trên tàu cao tốc ra Cô Tô hay chọn quán hải sản tại bờ kè Thịnh Long,
-            mọi thông tin văn hóa, lễ hội và dự toán chi phí đều hiển thị mượt mà ngay trên màn hình điện thoại.
-          </p>
-        </div>
-
-        <div class="phones-stage">
-          <!-- Left Angled Phone -->
-          <div class="phone-mockup phone-left" aria-hidden="true">
-            <div class="phone-screen phone-screen-dark">
-              <div class="phone-notch"></div>
-              <div class="phone-pad">
-                <div>
-                  <span class="phone-kicker">Xưa &amp; Nay</span>
-                  <h4>Đồ Sơn: 1920 → 2026</h4>
-                  <div class="phone-mini-photo">
-                    <img src="images/haiphong_xua.jpg" alt="" class="vintage-archival" />
-                    <span>Kéo để so sánh ↔</span>
-                  </div>
-                </div>
-                <div class="phone-mood-box">
-                  <p>Sắc độ biển cả</p>
-                  <div class="phone-dots">
-                    <i style="background:#F59E0B"></i>
-                    <i style="background:#0EA5E9"></i>
-                    <i style="background:#F97316"></i>
-                    <i style="background:#475569"></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Center Straight Interactive Scrollable Mini-Preview -->
-          <div class="phone-mockup phone-center">
-            <div class="phone-screen phone-screen-light">
-              <div class="phone-center-header">
-                <div class="phone-notch phone-notch-dark"></div>
-                <div class="phone-bar">
-                  <strong>Vùng Biển Bắc</strong>
-                  <span>Cuộn thử ↓</span>
-                </div>
-              </div>
-              <div class="phone-scroll-feed thin-scroll" id="phone-scroll-feed"></div>
-            </div>
-          </div>
-
-          <!-- Right Angled Phone -->
-          <div class="phone-mockup phone-right" aria-hidden="true">
-            <div class="phone-screen phone-screen-light">
-              <div class="phone-notch phone-notch-dark"></div>
-              <div class="phone-pad">
-                <div>
-                  <span class="phone-kicker-light">Dự toán 2026</span>
-                  <h4 class="text-ink">Biển Sinh Thái Tiết Kiệm</h4>
-                  <div class="phone-price-box">
-                    <small>Ước tính / người</small>
-                    <strong>850.000đ</strong>
-                    <span>Đồng Châu • 2N1Đ</span>
-                  </div>
-                </div>
-                <div class="phone-rows">
-                  <div><span>Nhà nghỉ</span><b>300k/đêm</b></div>
-                  <div><span>Tắm tráng</span><b>15k/lượt</b></div>
-                  <div><span>Hải sản</span><b>Theo cân</b></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 9: 2026 TRAVEL COST COMPARISON + QUICK CALCULATOR
-         ============================================================ -->
-    <section class="section section-canvas border-top-hairline" id="du-toan">
-      <div class="container">
-        <div class="section-head-split">
-          <div>
-            <p class="kicker">Mặt Bằng Giá Tham Khảo Năm 2026</p>
-            <h2 class="heading-xl">Đi biển hết bao nhiêu?</h2>
-          </div>
-
-          <button type="button" class="pill-btn pill-btn-dark" id="toggle-calc-btn" aria-expanded="false">
-            <span id="toggle-calc-text">Máy tính dự toán nhanh</span>
-          </button>
-        </div>
-
-        <!-- Collapsible Quick Cost Estimator Drawer -->
-        <div class="calc-drawer" id="calc-drawer" hidden>
-          <div class="calc-drawer-head">
-            <div>
-              <h3>Máy tính dự toán nhanh 2026</h3>
-              <p>Chọn phân nhóm biển, số lượng người và số ngày đi để xem ngay tổng ngân sách</p>
-            </div>
-            <button type="button" class="icon-circle-btn" id="close-calc-btn" aria-label="Đóng máy tính">×</button>
-          </div>
-
-          <div class="calc-drawer-grid">
-            <div class="calc-inputs">
-              <div>
-                <label class="calc-label">1. Chọn phân nhóm vùng biển</label>
-                <div class="calc-tier-btns" id="calc-tier-btns"></div>
-              </div>
-
-              <div class="calc-two-col">
-                <div>
-                  <div class="calc-label-row">
-                    <label for="calc-people">Số lượng người</label>
-                    <span class="calc-val-pill" id="calc-people-val">2 người</span>
-                  </div>
-                  <input type="range" id="calc-people" class="swiss-range-light" min="1" max="10" value="2" />
-                  <div class="calc-ticks">
-                    <span>1 người</span><span>5 người</span><span>10 người</span>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="calc-label-row">
-                    <label>Thời lượng</label>
-                    <span class="calc-val-pill" id="calc-days-val">2N1Đ</span>
-                  </div>
-                  <div class="calc-days-grid" id="calc-days-grid">
-                    <button type="button" class="day-btn" data-days="1">1N</button>
-                    <button type="button" class="day-btn is-active" data-days="2">2N</button>
-                    <button type="button" class="day-btn" data-days="3">3N</button>
-                    <button type="button" class="day-btn" data-days="4">4N</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="calc-summary" id="calc-summary" aria-live="polite"></div>
-          </div>
-        </div>
-
-        <!-- 3-Column Hairline Architectural Pricing Grid -->
-        <div class="cost-grid" id="cost-grid"></div>
-
-        <p class="cost-disclaimer">
-          * Mặt bằng giá tham khảo năm 2026; chi phí thực tế có thể thay đổi theo mùa cao điểm hè,
-          dịp lễ Tết và từng đơn vị cung cấp dịch vụ.
-        </p>
       </div>
     </section>
   </main>
 
-  <!-- ============================================================
-       SECTION 10: GRAND FINALE CTA & TRANSPARENT FOOTER
-       ============================================================ -->
-  <footer class="footer-wrap border-top-hairline">
-    <section class="finale-stage">
-      <div class="finale-floats" aria-hidden="true">
-        <div class="finale-card fc-1"><img src="images/quangninh_nay.jpg" alt="" /></div>
-        <div class="finale-card fc-2"><img src="images/hungyen_nay.jpg" alt="" /></div>
-        <div class="finale-card fc-3"><img src="images/haiphong_nay.jpg" alt="" /></div>
-        <div class="finale-card fc-4"><img src="images/thanhhoa_nay.jpg" alt="" /></div>
+  <!-- Shared Footer -->
+  <footer class="x-footer">
+    <div class="x-container x-finale">
+      <h2 class="x-finale-title">
+        Bạn mang theo máy ảnh.<br />
+        Văn Hoá &amp; Du Lịch vùng biển Bắc lo <span class="x-muted-paren">(hành trình).</span>
+      </h2>
+      <div class="x-finale-actions">
+        <a href="vung-bien.html" class="x-pill x-pill-dark">Khám phá 5 Vùng Biển →</a>
+        <a href="chi-phi.html" class="x-pill x-pill-light">Dự toán Chi phí 2026 →</a>
+        <button type="button" class="x-pill x-pill-light" id="open-ai-modal-footer">
+          Minh bạch AI &amp; Bản quyền ↗
+        </button>
       </div>
+    </div>
 
-      <div class="container finale-inner">
-        <p class="kicker">Sẵn Sàng Cho Chuyến Đi Tiếp Theo</p>
-        <h2 class="finale-headline">
-          Bạn mang theo máy ảnh.<br />
-          Vùng Biển Bắc lo <span class="hero-title-muted">(hành trình).</span>
-        </h2>
-
-        <div class="finale-ctas">
-          <a href="#vung-bien" class="pill-btn pill-btn-dark pill-btn-lg">
-            <span>Quay lại bản đồ 5 tỉnh</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <button type="button" class="pill-btn pill-btn-light pill-btn-lg" id="open-transparency-btn">
-            <span>Thông tin minh bạch AI</span>
-            <span aria-hidden="true">↗</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <div class="footer-bar border-top-hairline">
-      <div class="container footer-bar-inner">
-        <div class="footer-brand">
-          <span class="brand-icon brand-icon-sm" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 8c2 2 4 2 6 0s4-2 6 0 4 2 6 0" />
-              <path d="M2 16c2 2 4 2 6 0s4-2 6 0 4 2 6 0" />
-            </svg>
-          </span>
-          <strong>Vùng Biển Bắc</strong>
-          <span class="sep">•</span>
-          <span>Hành trình Văn hóa, Ẩm thực &amp; Ký ức Duyên hải Phía Bắc</span>
-        </div>
-        <p class="footer-note">Dự án dự thi EAUT Web Creative Challenge 2027 – Chủ đề 04</p>
+    <div class="x-footer-bar">
+      <div class="x-container x-footer-bar-inner">
+        <span><strong>Văn Hoá &amp; Du Lịch vùng biển Bắc</strong> • Quảng Ninh • Hải Phòng • Hưng Yên • Ninh Bình •
+          Thanh Hóa</span>
+        <span>Dự án dự thi EAUT Web Creative Challenge 2027 – Chủ đề 04</span>
       </div>
     </div>
   </footer>
 
-  <!-- ============================================================
-       TRANSPARENCY & COPYRIGHT MODAL (FOR EAUT JUDGES)
-       ============================================================ -->
-  <div class="modal-backdrop" id="transparency-modal" hidden role="dialog" aria-modal="true"
-    aria-labelledby="modal-heading">
-    <div class="modal-card">
-      <div class="modal-head">
+  <!-- Shared Modal -->
+  <div class="x-modal-overlay" id="x-modal" hidden role="dialog" aria-modal="true" aria-labelledby="x-modal-title">
+    <div class="x-modal-card">
+      <div class="x-modal-head">
         <div>
-          <h3 id="modal-heading">Thông tin Minh bạch AI &amp; Bản quyền</h3>
-          <p>Hồ sơ công khai dành cho Ban Giám khảo EAUT Web Creative Challenge 2027</p>
+          <span class="x-modal-kicker" id="x-modal-kicker">Chi tiết</span>
+          <h3 id="x-modal-title">Tiêu đề</h3>
         </div>
-        <button type="button" class="icon-circle-btn" id="close-transparency-btn" aria-label="Đóng hộp thoại">×</button>
+        <button type="button" class="x-icon-btn" id="x-modal-close" aria-label="Đóng">×</button>
       </div>
-
-      <div class="modal-body thin-scroll">
-        <div class="modal-section">
-          <h4>1. Kiến trúc &amp; Công nghệ (Thuần HTML5 • CSS3 • JavaScript)</h4>
-          <div class="tech-pills">
-            <span>HTML5 Semantic</span>
-            <span>CSS3 3D &amp; Responsive</span>
-            <span>Vanilla JavaScript (ES6+)</span>
-            <span>SVG Filters</span>
-            <span>Be Vietnam Pro (Google Fonts)</span>
-          </div>
-        </div>
-
-        <div class="modal-section">
-          <h4>2. Minh bạch công cụ AI đã sử dụng</h4>
-          <ul>
-            <li>
-              <strong>AI Coding / Vibe Coding:</strong> Hỗ trợ xây dựng bố cục Swiss Editorial, hiệu ứng 3D CSS
-              (<code>preserve-3d</code>), thanh kéo so sánh Xưa – Nay và sân chơi quang học thời gian thực bằng
-              JavaScript thuần không phụ thuộc framework nặng.
-            </li>
-            <li>
-              <strong>AI Tạo ảnh minh họa:</strong> Tạo bộ ảnh minh họa Xưa – Nay cục bộ trong thư mục
-              <code>images/</code> (có ảnh dự phòng Unsplash &amp; gradient), gắn nhãn ghi nguồn rõ ràng ở mọi khu vực.
-            </li>
-            <li>
-              <strong>Quyền riêng tư:</strong> Trợ lý AI và Máy tính dự toán chạy 100% tại trình duyệt
-              (client-side), không thu thập hay lưu trữ dữ liệu cá nhân người dùng.
-            </li>
-          </ul>
-        </div>
-
-        <div class="modal-section">
-          <h4>3. Bảng Ghi nguồn &amp; Bản quyền Hình ảnh (Xưa &amp; Nay)</h4>
-          <div class="credit-table-wrap">
-            <table class="credit-table">
-              <thead>
-                <tr>
-                  <th>Địa điểm</th>
-                  <th>Ghi nguồn (Credit)</th>
-                </tr>
-              </thead>
-              <tbody id="modal-credits-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-foot">
-        <button type="button" class="pill-btn pill-btn-dark" id="confirm-transparency-btn">Đã hiểu</button>
-      </div>
+      <div class="x-modal-body" id="x-modal-body"></div>
     </div>
   </div>
 
-  <!-- Pure Vanilla JavaScript (zero build step, works directly via file:// or web host) -->
   <script src="js/coastalData.js"></script>
   <script src="js/app.js"></script>
 </body>

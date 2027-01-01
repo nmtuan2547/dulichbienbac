@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi phí 2026 — Văn Hoá &amp; Du Lịch vùng biển Bắc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="chi-phi">
+  <header class="x-nav" id="x-nav">
+    <div class="x-container x-nav-inner">
+      <a href="index.html" class="x-brand">
+        <span class="x-brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2 2 4 2 6 0s4-2 6 0 4 2 6 0" /><path d="M2 15c2 2 4 2 6 0s4-2 6 0 4 2 6 0" /></svg>
+        </span>
+        <span class="x-brand-text">Văn Hoá &amp; Du Lịch vùng biển Bắc</span>
+      </a>
+      <nav class="x-nav-links" aria-label="Điều hướng chính">
+        <a href="index.html">Tổng quan</a>
+        <a href="vung-bien.html">5 Vùng Biển</a>
+        <a href="xua-nay.html">Xưa &amp; Nay</a>
+        <a href="uon-theo-y-ban.html">Uốn theo ý bạn</a>
+        <a href="hoi-ai.html">Hỏi AI</a>
+        <a href="chi-phi.html" class="is-active">Chi phí 2026</a>
+      </nav>
+      <div class="x-nav-right">
+        <button type="button" class="x-link-ghost" id="open-ai-modal-nav">Minh bạch AI</button>
+        <a href="#bo-tinh" class="x-pill x-pill-dark x-pill-sm"><span>Tính ngay</span><span aria-hidden="true">↓</span></a>
+        <button type="button" class="x-burger" id="x-burger" aria-label="Mở menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="x-mobile-drawer" id="x-mobile-drawer" hidden>
+      <a href="index.html">Tổng quan</a>
+      <a href="vung-bien.html">5 Vùng Biển</a>
+      <a href="xua-nay.html">Xưa &amp; Nay</a>
+      <a href="uon-theo-y-ban.html">Uốn theo ý bạn</a>
+      <a href="hoi-ai.html">Hỏi AI</a>
+      <a href="chi-phi.html" class="is-active">Chi phí 2026</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="x-page-hero">
+      <div class="x-page-hero-bg" aria-hidden="true"></div>
+      <div class="x-page-hero-scrim" aria-hidden="true"></div>
+      <div class="x-container x-page-hero-inner">
+        <div>
+          <span class="x-page-kicker">Chuyên trang 05 • Tổng hợp giá dịch vụ 2025–2026</span>
+          <h1>Đi biển Bắc hết bao nhiêu?</h1>
+          <p>So sánh 3 hạng ngân sách, tự tính dự toán chi tiết cho 7 tuyến biển (1–20 người) và tra cứu bảng giá tàu cao tốc, cáp treo, vé tham quan cập nhật 2025–2026.</p>
+        </div>
+        <div class="x-breadcrumb">
+          <a href="index.html">Tổng quan</a><span>/</span><strong>Chi phí 2026</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="x-section x-pricing-section">
+      <div class="x-container">
+        <!-- 3-Column Pricing Grid -->
+        <div class="x-pricing-grid" id="x-pricing-grid"></div>
+
+        <!-- Always-Open Smart Budget Calculator -->
+        <div class="x-calc-drawer" id="x-calc-drawer">
+          <div class="x-calc-top" id="bo-tinh">
+            <div>
+              <h3>Bộ Dự Toán Chi Phí Biển Bắc 2026 (7 tuyến • 1–20 người)</h3>
+              <p>Tùy chỉnh tuyến biển, thời lượng, số người và 8 hạng mục vé tàu/cáp treo/vui chơi để nhận kết quả ngay.</p>
+            </div>
+          </div>
+
+          <div class="x-calc-grid">
+            <div class="x-calc-form">
+              <div class="x-field">
+                <label for="calc-route">1. Chọn tuyến điểm đến</label>
+                <select id="calc-route" class="x-select"></select>
+              </div>
+
+              <div class="x-field-row">
+                <div class="x-field">
+                  <label>2. Thời gian</label>
+                  <div class="x-seg" id="calc-duration-group">
+                    <button type="button" class="x-seg-btn" data-days="1">Trong ngày</button>
+                    <button type="button" class="x-seg-btn is-active" data-days="2">2N1Đ</button>
+                    <button type="button" class="x-seg-btn" data-days="3">3N2Đ</button>
+                  </div>
+                </div>
+
+                <div class="x-field">
+                  <label>3. Số lượng người (<strong id="calc-guests-display">2 người</strong>)</label>
+                  <div class="x-guest-bar">
+                    <button type="button" id="guest-minus" aria-label="Giảm 1 người">−</button>
+                    <input type="range" id="calc-guests-slider" min="1" max="20" value="2" />
+                    <button type="button" id="guest-plus" aria-label="Tăng 1 người">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="x-field">
+                <label>4. Phong cách</label>
+                <div class="x-seg" id="calc-style-group">
+                  <button type="button" class="x-seg-btn" data-style="tiet-kiem">Tiết kiệm</button>
+                  <button type="button" class="x-seg-btn is-active" data-style="trung-binh">Trung bình</button>
+                  <button type="button" class="x-seg-btn" data-style="cao-cap">Cao cấp</button>
+                </div>
+              </div>
+
+              <div class="x-field">
+                <label>5. Vé tàu, cáp treo &amp; hoạt động 2026</label>
+                <div class="x-addons" id="calc-addons-grid"></div>
+              </div>
+            </div>
+
+            <div class="x-calc-result" id="calc-result" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Complete 2025-2026 Reference Table from Part 6 of Word Document -->
+        <div class="x-ref-table-card">
+          <div class="x-ref-table-head">
+            <h3>Bảng Dự Trù Tổng Ngân Sách 2N1Đ / Người (Cập nhật 2025–2026)</h3>
+            <p>Tổng hợp thực tế cho 7 cụm điểm đến ven biển miền Bắc — mùa cao điểm hè (T5–T8) &amp; lễ Tết tăng ~20%–40%.</p>
+          </div>
+          <div class="x-table-scroll">
+            <table class="x-ref-table">
+              <thead>
+                <tr>
+                  <th>Điểm đến</th>
+                  <th>Mức Tiết kiệm</th>
+                  <th>Mức Trung bình</th>
+                  <th>Mức Cao cấp (Resort / Du thuyền)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Quảng Ninh – Hạ Long (Bãi Cháy / Tuần Châu)</strong></td><td>1.900.000 – 2.700.000 VNĐ</td><td>3.000.000 – 5.900.000 VNĐ</td><td>7.000.000+ VNĐ</td></tr>
+                <tr><td><strong>Quảng Ninh – Đảo Cô Tô / Quan Lạn</strong></td><td>2.000.000 – 2.800.000 VNĐ</td><td>3.000.000 – 4.200.000 VNĐ</td><td>5.000.000+ VNĐ</td></tr>
+                <tr><td><strong>TP. Hải Phòng – Đảo Cát Bà</strong></td><td>~2.200.000 VNĐ</td><td>3.000.000 – 4.500.000 VNĐ</td><td>5.500.000+ VNĐ</td></tr>
+                <tr><td><strong>TP. Hải Phòng – Bán đảo Đồ Sơn</strong></td><td>900.000 – 1.500.000 VNĐ</td><td>1.800.000 – 2.400.000 VNĐ</td><td>3.500.000+ VNĐ</td></tr>
+                <tr><td><strong>Hưng Yên (Đồng Châu, Cồn Vành, Cồn Đen) &amp; Ninh Bình (Quất Lâm, Thịnh Long)</strong></td><td>1.000.000 – 1.500.000 VNĐ</td><td>1.500.000 – 2.000.000 VNĐ</td><td>2.500.000+ VNĐ</td></tr>
+                <tr><td><strong>Thanh Hóa – Biển Sầm Sơn</strong></td><td>1.500.000 – 2.200.000 VNĐ</td><td>2.500.000 – 3.500.000 VNĐ</td><td>4.500.000+ VNĐ</td></tr>
+                <tr><td><strong>Thanh Hóa – Hải Hòa / Bãi Đông (Nghi Sơn)</strong></td><td>1.250.000 – 1.660.000 VNĐ</td><td>1.800.000 – 2.500.000 VNĐ</td><td>3.500.000+ VNĐ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="x-disclaimer">
+          * Lưu trú đất liền 300k–1,2tr/đêm (resort 800k–4tr+); biển đảo 500k–1,2tr/đêm (resort 1,8–5tr+); món đặc sản bình dân 40–60k/suất; bữa hải sản 150–300k/người (BBQ 350–600k+).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="x-footer">
+    <div class="x-container x-finale">
+      <h2 class="x-finale-title">Sẵn sàng lên đường cùng <span class="x-muted-paren">Văn Hoá &amp; Du Lịch vùng biển Bắc.</span></h2>
+      <div class="x-finale-actions">
+        <a href="index.html" class="x-pill x-pill-dark">Về trang Tổng quan →</a>
+        <a href="hoi-ai.html" class="x-pill x-pill-light">Hỏi AI Biển Bắc →</a>
+        <button type="button" class="x-pill x-pill-light" id="open-ai-modal-footer">Minh bạch AI ↗</button>
+      </div>
+    </div>
+    <div class="x-footer-bar">
+      <div class="x-container x-footer-bar-inner">
+        <span><strong>Văn Hoá &amp; Du Lịch vùng biển Bắc</strong> • Chuyên trang Chi phí 2026</span>
+        <span>Dự án dự thi EAUT Web Creative Challenge 2027 – Chủ đề 04</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="x-modal-overlay" id="x-modal" hidden role="dialog" aria-modal="true" aria-labelledby="x-modal-title">
+    <div class="x-modal-card">
+      <div class="x-modal-head">
+        <div><span class="x-modal-kicker" id="x-modal-kicker">Chi tiết</span><h3 id="x-modal-title">Tiêu đề</h3></div>
+        <button type="button" class="x-icon-btn" id="x-modal-close" aria-label="Đóng">×</button>
+      </div>
+      <div class="x-modal-body" id="x-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/coastalData.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

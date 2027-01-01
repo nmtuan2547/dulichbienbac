@@ -1,192 +1,226 @@
 /**
- * VÙNG BIỂN BẮC — Main Interactive Controller (Pure Vanilla JavaScript)
- * Powers all 10 Swiss Editorial + 3D Motion Storytelling sections with zero dependencies.
+ * VĂN HOÁ & DU LỊCH VÙNG BIỂN BẮC
+ * 10-Scene Scroll-Driven 3D Choreography (Reverse-engineered from reference video)
+ * Pure Vanilla JavaScript — Zero build step, 60fps requestAnimationFrame
  */
 (function () {
-  const DATA = window.COASTAL_DATA;
+  const DATA = window.SONG_BAC_DATA;
   if (!DATA) return;
 
   function formatVND(val) {
-    return new Intl.NumberFormat('vi-VN').format(Math.round(val)) + 'đ';
+    return new Intl.NumberFormat('vi-VN').format(Math.round(val)) + ' VNĐ';
   }
 
   /* ========================================================================
-     NAVBAR MOBILE DRAWER
+     SHARED EDITORIAL MODAL
      ======================================================================== */
-  function initNavbar() {
-    const toggle = document.getElementById('mobile-toggle');
-    const drawer = document.getElementById('mobile-drawer');
-    if (!toggle || !drawer) return;
+  const Modal = (function () {
+    const overlay = document.getElementById('x-modal');
+    const kicker = document.getElementById('x-modal-kicker');
+    const title = document.getElementById('x-modal-title');
+    const body = document.getElementById('x-modal-body');
+    const closeBtn = document.getElementById('x-modal-close');
 
-    toggle.addEventListener('click', () => {
-      const isOpen = !drawer.hidden;
-      drawer.hidden = isOpen;
-      toggle.setAttribute('aria-expanded', String(!isOpen));
-    });
-
-    drawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        drawer.hidden = true;
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  /* ========================================================================
-     SECTION 1: HERO 3D SCATTERED CARDS + SMOOTH SPRING PARALLAX
-     ======================================================================== */
-  function initHero3D() {
-    const layer = document.getElementById('hero-floating-layer');
-    const hero = document.getElementById('top');
-    if (!layer || !hero) return;
-
-    layer.innerHTML = DATA.HERO_CARDS.map(
-      (c, i) => `
-      <div class="hero-float-card depth-${c.depth} ${c.hideMobile ? 'hide-mobile' : ''}"
-           data-hero-idx="${i}"
-           style="${c.style} transform: rotate(${c.rotate}deg);">
-        <div class="hero-float-inner">
-          <img src="${c.image}" alt="${c.title} - ${c.subtitle}" />
-          <div class="hero-float-meta">
-            <strong>${c.title}</strong>
-            <span>${c.subtitle}</span>
-          </div>
-        </div>
-      </div>
-    `
-    ).join('');
-
-    const nodes = Array.from(layer.querySelectorAll('.hero-float-card'));
-    let targetX = 0;
-    let targetY = 0;
-    let curX = 0;
-    let curY = 0;
-
-    hero.addEventListener('mousemove', (e) => {
-      const rect = hero.getBoundingClientRect();
-      targetX = (e.clientX - rect.left) / rect.width - 0.5;
-      targetY = (e.clientY - rect.top) / rect.height - 0.5;
-    });
-
-    hero.addEventListener('mouseleave', () => {
-      targetX = 0;
-      targetY = 0;
-    });
-
-    function animateParallax() {
-      curX += (targetX - curX) * 0.08;
-      curY += (targetY - curY) * 0.08;
-
-      nodes.forEach((el, idx) => {
-        const cfg = DATA.HERO_CARDS[idx];
-        const dx = (curX * cfg.factor).toFixed(2);
-        const dy = (curY * cfg.factor * 0.7).toFixed(2);
-        el.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${cfg.rotate}deg)`;
-      });
-      requestAnimationFrame(animateParallax);
+    function open(k, t, html) {
+      if (!overlay) return;
+      kicker.textContent = k;
+      title.textContent = t;
+      body.innerHTML = html;
+      overlay.hidden = false;
+      document.body.style.overflow = 'hidden';
     }
 
-    requestAnimationFrame(animateParallax);
+    function close() {
+      if (!overlay) return;
+      overlay.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    if (overlay) {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) close();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay && !overlay.hidden) close();
+    });
+
+    return { open, close };
+  })();
+
+  /* ========================================================================
+     NAVBAR MOBILE DRAWER + AI TRANSPARENCY MODAL
+     ======================================================================== */
+  function initNavAndTransparency() {
+    const burger = document.getElementById('x-burger');
+    const drawer = document.getElementById('x-mobile-drawer');
+    if (burger && drawer) {
+      burger.addEventListener('click', () => {
+        const next = drawer.hidden;
+        drawer.hidden = !next;
+        burger.setAttribute('aria-expanded', String(next));
+      });
+      drawer.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => {
+          drawer.hidden = true;
+          burger.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    const openTransparency = () => {
+      Modal.open(
+        'EAUT Web Creative Challenge 2027 • Chủ đề 04',
+        'Minh Bạch Sử Dụng AI & Nguồn Tư Liệu',
+        `
+          <p style="margin-top:0">Dự án <strong>Văn Hoá &amp; Du Lịch vùng biển Bắc</strong> được xây dựng hoàn toàn bằng <strong>HTML5, CSS3 3D &amp; JavaScript thuần</strong> với bố cục biên đạo chuyển động 3D phân tích từ video tham chiếu.</p>
+          <p><strong>1. Minh bạch công cụ AI:</strong> AI Coding hỗ trợ dựng kiến trúc 10 phân cảnh 3D (<code>preserve-3d</code>, vòng xoay trụ, studio đổi màu, hiệu ứng quang học SVG và dự toán 2026); bộ ảnh minh họa Xưa &amp; Nay trong thư mục <code>images/</code> được gắn nhãn rõ ràng kèm liên kết đối chiếu tới báo chí chính thống.</p>
+          <p><strong>2. Nguồn tư liệu nghiên cứu 5 tỉnh (2025–2026):</strong> Báo Quảng Ninh (tư liệu 1991, 1994), VnExpress (ảnh lật Đồ Sơn &amp; Sầm Sơn 100 năm, biển vô cực Quang Lang), Báo Nhân Dân, Báo Dân Việt (Nhà thờ đổ Hải Lý 2026), Báo Lao Động, Báo Thanh Hóa, Báo Hải Phòng, Cục Du lịch Quốc gia &amp; Wikimedia Commons.</p>
+          <div class="x-modal-tip"><strong>🔒 Cam kết quyền riêng tư:</strong> Toàn bộ Trợ lý AI và Bộ tính chi phí xử lý 100% tại trình duyệt người dùng, không thu thập hay lưu trữ dữ liệu cá nhân.</div>
+        `
+      );
+    };
+
+    const navBtn = document.getElementById('open-ai-modal-nav');
+    const footBtn = document.getElementById('open-ai-modal-footer');
+    if (navBtn) navBtn.addEventListener('click', openTransparency);
+    if (footBtn) footBtn.addEventListener('click', openTransparency);
   }
 
   /* ========================================================================
-     SECTION 2: 3D CYLINDRICAL RING + TILTED ISOMETRIC MASONRY GRID
+     SCENE 1 (00:00–00:01): HERO 3D SCATTERED DEPTH-OF-FIELD CARDS
+     ======================================================================== */
+  function initHeroScatter() {
+    const scatter = document.getElementById('x-hero-scatter');
+    const hero = document.getElementById('top');
+    if (!scatter || !hero) return;
+
+    const cards = [
+      { img: 'images/quangninh_nay.jpg', style: 'top:54%;left:4%;width:144px;height:98px;', dof: 'dof-sharp', rot: -8, f: 22, hide: false },
+      { img: 'images/haiphong_nay.jpg', style: 'top:52%;right:4%;width:146px;height:100px;', dof: 'dof-sharp', rot: 7, f: -22, hide: false },
+      { img: 'images/hungyen_nay.jpg', style: 'bottom:22%;left:15%;width:128px;height:86px;', dof: 'dof-soft', rot: 5, f: 16, hide: true },
+      { img: 'images/ninhbinh_nay.jpg', style: 'bottom:23%;right:15%;width:130px;height:88px;', dof: 'dof-soft', rot: -6, f: -16, hide: true }
+    ];
+
+    scatter.innerHTML = cards
+      .map(
+        (c) => `
+        <div class="x-scatter-card ${c.dof} ${c.hide ? 'hide-sm' : ''}" style="${c.style}">
+          <img src="${c.img}" alt="" />
+        </div>
+      `
+      )
+      .join('');
+
+    const els = Array.from(scatter.querySelectorAll('.x-scatter-card'));
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - 0.5;
+      ty = (e.clientY - r.top) / r.height - 0.5;
+    });
+    hero.addEventListener('mouseleave', () => { tx = 0; ty = 0; });
+
+    function loop() {
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      const scrollShift = Math.min(180, window.scrollY * 0.18);
+      els.forEach((el, i) => {
+        const c = cards[i];
+        const dx = (cx * c.f).toFixed(2);
+        const dy = (cy * c.f * 0.7 - scrollShift * (c.f > 0 ? 0.35 : -0.2)).toFixed(2);
+        el.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${c.rot}deg)`;
+      });
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ========================================================================
+     SCENE 2 (00:02–00:06): 3D CYLINDRICAL RING -> ISOMETRIC WALL
      ======================================================================== */
   function initRingAndIsometric() {
-    const spinner = document.getElementById('ring-spinner');
-    const viewport = document.getElementById('ring-viewport');
-    const isoGrid = document.getElementById('iso-grid');
-    const btnPrev = document.getElementById('ring-prev');
-    const btnNext = document.getElementById('ring-next');
-    const btnToggle = document.getElementById('ring-toggle');
+    const stage = document.getElementById('x-ring-stage');
+    const cylinder = document.getElementById('x-ring-cylinder');
+    const isoWall = document.getElementById('x-iso-wall');
+    const prevBtn = document.getElementById('ring-prev');
+    const pauseBtn = document.getElementById('ring-pause');
+    const nextBtn = document.getElementById('ring-next');
 
-    if (spinner && viewport) {
-      const count = DATA.RING_CARDS.length;
-      const step = 360 / count;
+    if (stage && cylinder) {
+      const items = DATA.RING_GALLERY;
+      const step = 360 / items.length;
 
-      function getRadius() {
-        return Math.min(410, Math.max(225, window.innerWidth * 0.34));
-      }
-
-      function renderRingCards() {
-        const radius = getRadius();
-        spinner.innerHTML = DATA.RING_CARDS.map(
-          (card, idx) => `
-          <div class="ring-card" style="transform: rotateY(${idx * step}deg) translateZ(${radius}px);">
-            <div class="ring-card-inner">
+      function buildRing() {
+        const radius = Math.min(390, Math.max(210, window.innerWidth * 0.31));
+        cylinder.innerHTML = items
+          .map(
+            (card, i) => `
+            <div class="x-cyl-card" style="transform: rotateY(${i * step}deg) translateZ(${radius}px);">
               <img src="${card.image}" alt="${card.title}" loading="lazy" />
-              <span class="ring-card-tag">${card.tag}</span>
-              <div class="ring-card-meta">
+              <div class="x-cyl-caption">
                 <strong>${card.title}</strong>
                 <span>${card.region}</span>
               </div>
             </div>
-          </div>
-        `
-        ).join('');
+          `
+          )
+          .join('');
       }
-
-      renderRingCards();
-      window.addEventListener('resize', renderRingCards);
+      buildRing();
+      window.addEventListener('resize', buildRing);
 
       let angle = 0;
-      let paused = false;
-      let manualPause = false;
+      let hoverPause = false;
+      let userPause = false;
       let dragging = false;
       let startX = 0;
-      let startAngle = 0;
-      let lastTime = performance.now();
+      let startA = 0;
+      let lastT = performance.now();
 
       function tick(now) {
-        const dt = (now - lastTime) / 1000;
-        lastTime = now;
-        if (!paused && !manualPause && !dragging) {
-          angle -= dt * 11;
-        }
-        spinner.style.transform = `rotateX(-6deg) rotateY(${angle}deg)`;
+        const dt = (now - lastT) / 1000;
+        lastT = now;
+        if (!hoverPause && !userPause && !dragging) angle -= dt * 13;
+        cylinder.style.transform = `rotateX(-8deg) rotateY(${angle}deg)`;
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
 
-      viewport.addEventListener('mouseenter', () => { paused = true; });
-      viewport.addEventListener('mouseleave', () => { paused = false; });
-
-      viewport.addEventListener('pointerdown', (e) => {
+      stage.addEventListener('mouseenter', () => { hoverPause = true; });
+      stage.addEventListener('mouseleave', () => { hoverPause = false; });
+      stage.addEventListener('pointerdown', (e) => {
         dragging = true;
         startX = e.clientX;
-        startAngle = angle;
-        viewport.setPointerCapture(e.pointerId);
+        startA = angle;
+        stage.setPointerCapture(e.pointerId);
       });
-
-      viewport.addEventListener('pointermove', (e) => {
+      stage.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        angle = startAngle + (e.clientX - startX) * 0.28;
+        angle = startA + (e.clientX - startX) * 0.32;
       });
+      stage.addEventListener('pointerup', () => { dragging = false; });
+      stage.addEventListener('pointercancel', () => { dragging = false; });
 
-      viewport.addEventListener('pointerup', () => { dragging = false; });
-      viewport.addEventListener('pointercancel', () => { dragging = false; });
-
-      if (btnPrev) btnPrev.addEventListener('click', () => { angle += step; });
-      if (btnNext) btnNext.addEventListener('click', () => { angle -= step; });
-      if (btnToggle) {
-        btnToggle.addEventListener('click', () => {
-          manualPause = !manualPause;
-          btnToggle.textContent = manualPause ? '▶' : '❚❚';
-          btnToggle.setAttribute('aria-label', manualPause ? 'Tiếp tục xoay' : 'Tạm dừng xoay');
+      if (prevBtn) prevBtn.addEventListener('click', () => { angle += step; });
+      if (nextBtn) nextBtn.addEventListener('click', () => { angle -= step; });
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+          userPause = !userPause;
+          pauseBtn.textContent = userPause ? '▶' : '❚❚';
         });
       }
     }
 
-    if (isoGrid) {
-      isoGrid.innerHTML = DATA.RING_CARDS.slice(0, 9)
+    if (isoWall) {
+      isoWall.innerHTML = DATA.RING_GALLERY.slice(0, 9)
         .map(
           (card) => `
-          <div class="iso-tile">
+          <div class="x-iso-card">
             <img src="${card.image}" alt="${card.title}" loading="lazy" />
-            <div class="iso-tile-caption">
-              <strong>${card.title}</strong>
-              <span>${card.region}</span>
-            </div>
+            <span>${card.region}</span>
           </div>
         `
         )
@@ -195,172 +229,139 @@
   }
 
   /* ========================================================================
-     SECTION 3: VERTICAL PROVINCE STEPPER + 4-TAB DYNAMIC STAGE
+     SCENE 3 (00:08–00:14): VERTICAL TYPOGRAPHIC STEPPER + DYNAMIC STAGE
      ======================================================================== */
   function initProvinceStepper() {
-    const listEl = document.getElementById('province-stepper-list');
-    const stageEl = document.getElementById('province-stage');
+    const listEl = document.getElementById('x-stepper-list');
+    const stageEl = document.getElementById('x-stage-frame');
     if (!listEl || !stageEl) return;
 
-    let activeIndex = 0;
+    let activeIdx = 0;
     let activeTab = 'beaches';
 
     const TABS = [
       { id: 'beaches', label: 'Bãi biển' },
       { id: 'culture', label: 'Văn hóa & Lễ hội' },
-      { id: 'food', label: 'Ẩm thực đặc sản' },
-      { id: 'cost', label: 'Chi phí nhanh' }
+      { id: 'cuisine', label: 'Ẩm thực' },
+      { id: 'cost', label: 'Chi phí 2026' }
     ];
 
     function renderList() {
-      listEl.innerHTML = DATA.PROVINCES.map((p, idx) => {
-        const isActive = idx === activeIndex;
+      listEl.innerHTML = DATA.PROVINCES.map((p, i) => {
+        const active = i === activeIdx;
         return `
           <button type="button"
-                  class="stepper-item ${isActive ? 'is-active' : ''}"
+                  class="x-step-row ${active ? 'is-active' : ''}"
                   role="tab"
-                  aria-selected="${isActive}"
-                  data-idx="${idx}">
-            <span class="stepper-left">
-              <span class="stepper-num">${p.order}</span>
-              <span class="stepper-name">${isActive ? '→ ' : ''}${p.name}</span>
-            </span>
-            <span class="stepper-count">${p.beaches.length} bãi biển</span>
+                  aria-selected="${active}"
+                  data-idx="${i}">
+            <span class="x-step-arrow" aria-hidden="true">→</span>
+            <span>${p.name}</span>
           </button>
         `;
       }).join('');
 
-      listEl.querySelectorAll('.stepper-item').forEach((btn) => {
+      listEl.querySelectorAll('.x-step-row').forEach((btn) => {
         const idx = parseInt(btn.dataset.idx, 10);
-        btn.addEventListener('click', () => selectProvince(idx));
+        btn.addEventListener('click', () => { activeIdx = idx; renderList(); renderStage(); });
         btn.addEventListener('mouseenter', () => {
-          if (window.innerWidth > 1024 && idx !== activeIndex) selectProvince(idx);
+          if (window.innerWidth > 1024 && idx !== activeIdx) {
+            activeIdx = idx;
+            renderList();
+            renderStage();
+          }
         });
       });
     }
 
-    function renderTabBody(p) {
+    function renderTabContent(p) {
       if (activeTab === 'beaches') {
-        return `
-          <div class="stage-grid-2">
-            ${p.beaches
-              .map(
-                (b) => `
-              <div class="stage-mini-card">
-                <div class="stage-mini-head">
-                  <h4>${b.name}</h4>
-                  <span class="stage-mini-tag">${b.vibe}</span>
-                </div>
-                <p class="stage-mini-loc">${b.location}</p>
-                <p class="stage-mini-desc">${b.highlight}</p>
+        return p.beaches
+          .map(
+            (b) => `
+            <div class="x-info-item">
+              <div class="x-info-head">
+                <h4>${b.name}</h4>
+                <span class="x-info-meta">${b.meta}</span>
               </div>
-            `
-              )
-              .join('')}
-          </div>
-        `;
+              <p>${b.desc}</p>
+              ${b.warning ? `<div class="x-warn-note">⚠️ ${b.warning}</div>` : ''}
+            </div>
+          `
+          )
+          .join('');
       }
-
       if (activeTab === 'culture') {
-        return `
-          <div class="stage-stack">
-            ${p.culture
-              .map(
-                (c) => `
-              <div class="stage-mini-card">
-                <div class="stage-mini-head">
-                  <h4>${c.title}</h4>
-                  <span class="stage-mini-tag">${c.timing}</span>
-                </div>
-                <p class="stage-mini-desc">${c.description}</p>
+        return p.culture
+          .map(
+            (c) => `
+            <div class="x-info-item">
+              <div class="x-info-head">
+                <h4>${c.title}</h4>
+                <span class="x-info-meta">${c.badge}</span>
               </div>
-            `
-              )
-              .join('')}
-          </div>
-        `;
+              <p>${c.desc}</p>
+            </div>
+          `
+          )
+          .join('');
       }
-
-      if (activeTab === 'food') {
-        return `
-          <div class="stage-grid-2">
-            ${p.food
-              .map(
-                (f) => `
-              <div class="stage-mini-card">
-                <div class="stage-mini-head"><h4>${f.name}</h4></div>
-                <p class="stage-mini-desc">${f.note}</p>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
-        `;
+      if (activeTab === 'cuisine') {
+        return p.cuisine
+          .map(
+            (f) => `
+            <div class="x-info-item">
+              <div class="x-info-head"><h4>${f.name}</h4></div>
+              <p>${f.desc}</p>
+            </div>
+          `
+          )
+          .join('');
       }
-
       return `
-        <div>
-          <div class="stage-cost-banner">
-            <div>
-              <small>Ước tính trọn gói (${p.cost.duration})</small>
-              <strong>${p.cost.rangeLabel}</strong>
-            </div>
-            <a href="#du-toan" class="pill-btn pill-btn-light">Tính chi tiết →</a>
+        <div class="x-cost-strip">
+          <div>
+            <small>Dự trù 2N1Đ tham khảo 2025–2026</small>
+            <strong>${p.costGuide.summary}</strong>
           </div>
-          <div class="stage-cost-cols">
-            <div class="stage-mini-card">
-              <div class="stage-mini-head"><h4>Di chuyển</h4></div>
-              <p class="stage-mini-desc">${p.cost.transport}</p>
-            </div>
-            <div class="stage-mini-card">
-              <div class="stage-mini-head"><h4>Lưu trú</h4></div>
-              <p class="stage-mini-desc">${p.cost.stay}</p>
-            </div>
-            <div class="stage-mini-card">
-              <div class="stage-mini-head"><h4>Ăn uống</h4></div>
-              <p class="stage-mini-desc">${p.cost.food}</p>
-            </div>
-          </div>
+          <a href="chi-phi.html#bo-tinh" class="x-pill x-pill-light x-pill-sm">Mở bộ tính →</a>
         </div>
+        ${p.costGuide.items.map((l) => `<div class="x-info-item"><p>• ${l}</p></div>`).join('')}
       `;
     }
 
     function renderStage() {
-      const p = DATA.PROVINCES[activeIndex];
+      const p = DATA.PROVINCES[activeIdx];
       stageEl.innerHTML = `
-        <div class="stage-hero">
+        <div class="x-stage-visual">
           <img src="${p.heroImage}" alt="${p.name}" />
-          <div class="stage-hero-overlay"></div>
-          <div class="stage-hero-badges">
-            <span class="stage-merger-badge">${p.mergerBadge}</span>
-            <span class="stage-credit-badge">${p.credit}</span>
+          <div class="x-stage-scrim"></div>
+          <div class="x-stage-badges">
+            <span class="x-stage-badge">${p.mergerNote}</span>
           </div>
-          <div class="stage-hero-text">
+          <div class="x-orbital-accent">${p.order} / 05<br/>${p.beaches.length} điểm</div>
+          <div class="x-stage-title-box">
             <h3>${p.name}</h3>
             <p>${p.tagline}</p>
           </div>
         </div>
 
-        <div class="stage-tabs" role="tablist">
+        <div class="x-stage-tabs" role="tablist">
           ${TABS.map(
             (t) => `
-            <button type="button"
-                    class="stage-tab-btn ${t.id === activeTab ? 'is-active' : ''}"
-                    role="tab"
-                    aria-selected="${t.id === activeTab}"
-                    data-tab="${t.id}">
+            <button type="button" class="x-stab ${t.id === activeTab ? 'is-active' : ''}" data-tab="${t.id}">
               ${t.label}
             </button>
           `
           ).join('')}
         </div>
 
-        <div class="stage-body">
-          ${renderTabBody(p)}
+        <div class="x-stage-body">
+          ${renderTabContent(p)}
         </div>
       `;
 
-      stageEl.querySelectorAll('.stage-tab-btn').forEach((btn) => {
+      stageEl.querySelectorAll('.x-stab').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeTab = btn.dataset.tab;
           renderStage();
@@ -368,561 +369,588 @@
       });
     }
 
-    function selectProvince(idx) {
-      activeIndex = idx;
-      renderList();
-      renderStage();
-    }
-
-    selectProvince(0);
+    renderList();
+    renderStage();
   }
 
   /* ========================================================================
-     SECTION 4: KINETIC MARQUEE & 5-CARD HERITAGE FAN
+     SCENE 4 (00:15–00:16): GIANT MARQUEE + CENTER 5-CARD HERITAGE FAN
      ======================================================================== */
   function initHeritageFan() {
-    const stage = document.getElementById('heritage-fan-stage');
-    if (!stage) return;
+    const fan = document.getElementById('x-fan-center');
+    if (!fan) return;
 
-    stage.innerHTML = DATA.HERITAGE_FAN.map(
-      (card, idx) => `
-      <article class="fan-card" data-idx="${idx}">
-        <img src="${card.image}" alt="${card.title}" loading="lazy" />
-        <div class="fan-card-overlay"></div>
-        <div class="fan-card-top">
-          <span>${card.province}</span>
-          <span>${card.period}</span>
-        </div>
-        <div class="fan-card-bottom">
-          <h3>${card.title}</h3>
-          <p>${card.story}</p>
-        </div>
-      </article>
-    `
-    ).join('');
+    const top5 = DATA.CULTURE_BENTO_ITEMS.slice(0, 5);
+    fan.innerHTML = top5
+      .map(
+        (item, i) => `
+        <article class="x-fan-card" data-i="${i}" data-item-id="${item.id}">
+          <img src="${item.image}" alt="${item.title}" loading="lazy" />
+          <div class="x-fan-scrim"></div>
+          <div class="x-fan-text">
+            <small>${item.province} • ${item.timing}</small>
+            <strong>${item.title}</strong>
+          </div>
+        </article>
+      `
+      )
+      .join('');
+
+    fan.querySelectorAll('.x-fan-card').forEach((card) => {
+      card.addEventListener('click', () => openCultureModal(card.dataset.itemId));
+    });
+  }
+
+  function openCultureModal(id) {
+    const item = DATA.CULTURE_BENTO_ITEMS.find((x) => x.id === id);
+    if (!item) return;
+    Modal.open(
+      `${item.categoryLabel} • ${item.province} • ${item.timing}`,
+      item.title,
+      `
+        <img src="${item.image}" alt="${item.title}" class="x-modal-img" />
+        <p style="margin:0 0 12px;color:#0A0A0A">${item.fullStory}</p>
+        <div class="x-modal-tip"><strong>Gợi ý trải nghiệm:</strong> ${item.tip}</div>
+        <p style="margin:12px 0 0;font-size:11.5px;color:#71717A">Nguồn: ${item.credit}</p>
+      `
+    );
   }
 
   /* ========================================================================
-     SECTION 5: INTERACTIVE "XƯA & NAY" STUDIO (STEPS 01–04)
+     SCENE 5 (00:17–00:23): LIVE STUDIO BUILDER "XƯA & NAY" (STEPS 01–04)
      ======================================================================== */
-  function initBeforeAfterStudio() {
-    const frame = document.getElementById('compare-frame');
-    const oldLayer = document.getElementById('compare-old-layer');
-    const divider = document.getElementById('compare-divider');
-    const pillsWrap = document.getElementById('studio-spot-pills');
-    const swatchesWrap = document.getElementById('mood-swatches');
-    const canvasCard = document.getElementById('studio-canvas-card');
-    const tintEl = document.getElementById('compare-tint');
-    if (!frame || !oldLayer || !divider || !pillsWrap || !swatchesWrap) return;
+  function initStudioBeforeAfter() {
+    const tabsWrap = document.getElementById('x-studio-tabs');
+    const stripWrap = document.getElementById('x-studio-strip');
+    const swatchWrap = document.getElementById('x-swatch-row');
+    const board = document.getElementById('x-studio-board');
+    const viewport = document.getElementById('x-ba-viewport');
+    const oldLayer = document.getElementById('x-ba-old-layer');
+    const handle = document.getElementById('x-ba-handle');
+    if (!tabsWrap || !viewport || !oldLayer || !handle) return;
 
-    let activeSpotId = DATA.COMPARISON_SPOTS[0].id;
-    let activeMoodId = DATA.MOOD_SWATCHES[0].id;
-    let splitPct = 50;
+    let activeId = DATA.BEFORE_AFTER_STORIES[0].id;
+    let activeColor = DATA.STUDIO_COLORS[0].hex;
+    let pct = 50;
     let dragging = false;
 
-    function applySplit(pct) {
-      splitPct = Math.max(4, Math.min(96, pct));
-      oldLayer.style.clipPath = `inset(0 ${100 - splitPct}% 0 0)`;
-      divider.style.left = `${splitPct}%`;
-      divider.setAttribute('aria-valuenow', String(Math.round(splitPct)));
+    function setSplit(v) {
+      pct = Math.max(4, Math.min(96, v));
+      oldLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      handle.style.left = `${pct}%`;
+      handle.setAttribute('aria-valuenow', String(Math.round(pct)));
     }
 
-    function updateFromPointer(clientX) {
-      const rect = frame.getBoundingClientRect();
-      applySplit(((clientX - rect.left) / rect.width) * 100);
+    function movePtr(clientX) {
+      const r = viewport.getBoundingClientRect();
+      setSplit(((clientX - r.left) / r.width) * 100);
     }
 
-    frame.addEventListener('pointerdown', (e) => {
+    viewport.addEventListener('pointerdown', (e) => {
       dragging = true;
-      frame.setPointerCapture(e.pointerId);
-      updateFromPointer(e.clientX);
+      viewport.setPointerCapture(e.pointerId);
+      movePtr(e.clientX);
     });
-    frame.addEventListener('pointermove', (e) => {
-      if (dragging) updateFromPointer(e.clientX);
-    });
-    frame.addEventListener('pointerup', () => { dragging = false; });
-    frame.addEventListener('pointercancel', () => { dragging = false; });
-
-    divider.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); applySplit(splitPct - 5); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); applySplit(splitPct + 5); }
+    viewport.addEventListener('pointermove', (e) => { if (dragging) movePtr(e.clientX); });
+    viewport.addEventListener('pointerup', () => { dragging = false; });
+    viewport.addEventListener('pointercancel', () => { dragging = false; });
+    handle.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setSplit(pct - 5); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); setSplit(pct + 5); }
     });
 
-    function renderSpot() {
-      const spot = DATA.COMPARISON_SPOTS.find((s) => s.id === activeSpotId) || DATA.COMPARISON_SPOTS[0];
-      document.getElementById('studio-spot-title').textContent = `${spot.label} • ${spot.province}`;
-      document.getElementById('compare-img-old').src = spot.oldImage;
-      document.getElementById('compare-img-new').src = spot.newImage;
-      document.getElementById('compare-badge-old').textContent = spot.oldEraBadge;
-      document.getElementById('compare-badge-new').textContent = spot.newEraBadge;
-      document.getElementById('studio-story-heading').textContent = `Câu chuyện bản địa — ${spot.label}`;
-      document.getElementById('studio-story-text').textContent = spot.localStory;
-      document.getElementById('studio-credit-old').textContent = spot.oldCredit;
-      document.getElementById('studio-credit-new').textContent = spot.newCredit;
+    function renderSwatches() {
+      if (board) board.style.backgroundColor = activeColor;
+      if (!swatchWrap) return;
+      swatchWrap.innerHTML = DATA.STUDIO_COLORS.map(
+        (c) => `
+        <button type="button"
+                class="x-swatch ${c.hex === activeColor ? 'is-active' : ''}"
+                style="background:${c.hex}"
+                title="${c.label}"
+                aria-label="Chọn màu ${c.label}"
+                data-hex="${c.hex}"></button>
+      `
+      ).join('');
+      swatchWrap.querySelectorAll('.x-swatch').forEach((b) => {
+        b.addEventListener('click', () => { activeColor = b.dataset.hex; renderSwatches(); });
+      });
+    }
 
-      pillsWrap.innerHTML = DATA.COMPARISON_SPOTS.map(
+    function renderStory() {
+      const s = DATA.BEFORE_AFTER_STORIES.find((x) => x.id === activeId) || DATA.BEFORE_AFTER_STORIES[0];
+
+      tabsWrap.innerHTML = DATA.BEFORE_AFTER_STORIES.map(
+        (item) => `
+        <button type="button" class="x-st-tab ${item.id === activeId ? 'is-active' : ''}" data-id="${item.id}">
+          ${item.shortTitle}
+        </button>
+      `
+      ).join('');
+      tabsWrap.querySelectorAll('.x-st-tab').forEach((b) => {
+        b.addEventListener('click', () => { activeId = b.dataset.id; setSplit(50); renderStory(); });
+      });
+
+      if (stripWrap) {
+        stripWrap.innerHTML = DATA.BEFORE_AFTER_STORIES.map(
+          (item) => `
+          <button type="button" class="x-strip-thumb ${item.id === activeId ? 'is-active' : ''}" data-id="${item.id}" aria-label="${item.shortTitle}">
+            <img src="${item.newImage}" alt="${item.shortTitle}" />
+          </button>
+        `
+        ).join('');
+        stripWrap.querySelectorAll('.x-strip-thumb').forEach((b) => {
+          b.addEventListener('click', () => { activeId = b.dataset.id; setSplit(50); renderStory(); });
+        });
+      }
+
+      document.getElementById('x-ba-img-old').src = s.oldImage;
+      document.getElementById('x-ba-img-new').src = s.newImage;
+      document.getElementById('x-ba-label-old').textContent = s.oldLabel;
+      document.getElementById('x-ba-label-new').textContent = s.newLabel;
+      document.getElementById('x-studio-headline').textContent = `${s.shortTitle} (${s.eraTag})`;
+      document.getElementById('x-studio-province').textContent = s.province;
+      document.getElementById('x-step-old-summary').textContent = s.oldSummary;
+      document.getElementById('x-step-new-summary').textContent = s.newSummary;
+      document.getElementById('x-step-credit').textContent = s.credit;
+      const link = document.getElementById('x-step-source-link');
+      if (link) {
+        link.href = s.sourceUrl;
+        link.textContent = `${s.sourceText} ↗`;
+      }
+    }
+
+    renderSwatches();
+    renderStory();
+    setSplit(50);
+
+    // Populate 5-province comparison timeline grid on xua-nay.html
+    const tlGrid = document.getElementById('x-timeline-grid');
+    if (tlGrid) {
+      tlGrid.innerHTML = DATA.BEFORE_AFTER_STORIES.map(
         (s) => `
-        <button type="button" class="spot-pill ${s.id === activeSpotId ? 'is-active' : ''}" data-spot="${s.id}">
-          ${s.label}
-        </button>
+        <article class="x-tl-card">
+          <div class="x-tl-head">
+            <strong>${s.shortTitle} (${s.province})</strong>
+            <span>${s.eraTag}</span>
+          </div>
+          <p><strong>Xưa:</strong> ${s.oldSummary}</p>
+          <p><strong>Nay:</strong> ${s.newSummary}</p>
+          <a href="${s.sourceUrl}" target="_blank" rel="noopener noreferrer" class="x-source-link">${s.sourceText} ↗</a>
+        </article>
       `
       ).join('');
-
-      pillsWrap.querySelectorAll('.spot-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeSpotId = btn.dataset.spot;
-          applySplit(50);
-          renderSpot();
-        });
-      });
     }
-
-    function renderMood() {
-      const mood = DATA.MOOD_SWATCHES.find((m) => m.id === activeMoodId) || DATA.MOOD_SWATCHES[0];
-      if (canvasCard) canvasCard.style.backgroundImage = mood.aura;
-      if (tintEl) tintEl.style.backgroundColor = mood.tint;
-      document.getElementById('studio-mood-dot').style.backgroundColor = mood.color;
-      document.getElementById('studio-mood-name').textContent = mood.label;
-      document.getElementById('mood-active-subtitle').textContent = mood.subtitle;
-
-      swatchesWrap.innerHTML = DATA.MOOD_SWATCHES.map(
-        (m) => `
-        <button type="button" class="swatch-btn ${m.id === activeMoodId ? 'is-active' : ''}" data-mood="${m.id}">
-          <span class="swatch-circle" style="background:${m.color}"></span>
-          <span class="swatch-label">${m.label}</span>
-        </button>
-      `
-      ).join('');
-
-      swatchesWrap.querySelectorAll('.swatch-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeMoodId = btn.dataset.mood;
-          renderMood();
-        });
-      });
-    }
-
-    renderSpot();
-    renderMood();
-    applySplit(50);
   }
 
   /* ========================================================================
-     SECTION 6: VISUAL DISTORTION PLAYGROUND
+     SCENE 6 (00:24–00:27): FULL-BLEED DARK "UỐN THEO Ý BẠN" PLAYGROUND
      ======================================================================== */
-  function initDistortionPlayground() {
-    const grid = document.getElementById('playground-grid');
-    const modesWrap = document.getElementById('dock-modes');
-    const slider = document.getElementById('effect-intensity');
-    const valLabel = document.getElementById('effect-intensity-val');
-    const turbulence = document.getElementById('wave-turbulence');
-    const displacement = document.getElementById('wave-displacement');
-    if (!grid || !modesWrap || !slider) return;
+  function initWarpPlayground() {
+    const panorama = document.getElementById('x-warp-panorama');
+    const modesWrap = document.getElementById('x-warp-modes');
+    const slider = document.getElementById('x-warp-slider');
+    const valEl = document.getElementById('x-warp-val');
+    const turb = document.getElementById('x-wave-turb');
+    const disp = document.getElementById('x-wave-disp');
+    if (!panorama || !modesWrap || !slider) return;
 
-    grid.innerHTML = DATA.PLAYGROUND_ARTWORKS.map(
-      (art, idx) => `
-      <article class="art-card" data-art-idx="${idx}">
-        <div class="art-media">
-          <img src="${art.image}" alt="${art.title}" loading="lazy" />
-          <div class="art-prism-overlay"></div>
-          <div class="art-shade"></div>
-        </div>
-        <div class="art-meta">
-          <div class="art-meta-top">
-            <span>${art.location}</span>
-            <span>${art.credit}</span>
+    const cardsData = [
+      { title: 'Vịnh Hạ Long & Trà Cổ', loc: 'Quảng Ninh', desc: '2.000 đảo đá vôi & bờ cát 17 km cực Đông Bắc', img: 'images/hero_bien_bac.jpg' },
+      { title: 'Đảo Ngọc Cát Bà', loc: 'TP. Hải Phòng', desc: 'Cáp treo 3.955 m & Vịnh Lan Hạ xanh lục bảo', img: 'images/haiphong_nay.jpg' },
+      { title: 'Biển Vô Cực Đồng Châu', loc: 'Hưng Yên', desc: 'Chòi gỗ canh ngao đón bình minh trên bãi triều', img: 'images/hungyen_nay.jpg' },
+      { title: 'Nhà Thờ Đổ & Sầm Sơn', loc: 'Ninh Bình • Thanh Hóa', desc: 'Chứng tích 1797 & Quảng trường biển 15 ha', img: 'images/thanhhoa_nay.jpg' }
+    ];
+
+    panorama.innerHTML = cardsData
+      .map(
+        (c) => `
+        <article class="x-warp-card">
+          <img src="${c.img}" alt="${c.title}" loading="lazy" />
+          <div class="x-warp-prism"></div>
+          <div class="x-warp-shade"></div>
+          <div class="x-warp-meta">
+            <small>${c.loc}</small>
+            <h3>${c.title}</h3>
+            <p>${c.desc}</p>
           </div>
-          <h3>${art.title}</h3>
-          <p>${art.caption}</p>
-        </div>
-      </article>
-    `
-    ).join('');
+        </article>
+      `
+      )
+      .join('');
 
-    const cards = Array.from(grid.querySelectorAll('.art-card'));
+    const cards = Array.from(panorama.querySelectorAll('.x-warp-card'));
     let mode = 'prism';
-    let intensity = 55;
+    let intensity = 39;
 
-    function applyEffects() {
-      const ratio = mode === 'off' ? 0 : intensity / 100;
-      if (valLabel) valLabel.textContent = `${mode === 'off' ? 0 : intensity}%`;
-
-      if (turbulence && displacement) {
-        turbulence.setAttribute(
-          'baseFrequency',
-          `${(0.008 + ratio * 0.015).toFixed(4)} ${(0.018 + ratio * 0.025).toFixed(4)}`
-        );
-        displacement.setAttribute('scale', String(mode === 'wave' ? Math.round(ratio * 24) : 0));
+    function update() {
+      const r = mode === 'off' ? 0 : intensity / 100;
+      if (valEl) valEl.textContent = `${mode === 'off' ? 0 : intensity}%`;
+      if (turb && disp) {
+        turb.setAttribute('baseFrequency', `${(0.008 + r * 0.015).toFixed(4)} ${(0.016 + r * 0.026).toFixed(4)}`);
+        disp.setAttribute('scale', String(mode === 'wave' ? Math.round(r * 26) : 0));
       }
 
-      cards.forEach((card, index) => {
-        const prism = card.querySelector('.art-prism-overlay');
+      cards.forEach((card, i) => {
+        const prism = card.querySelector('.x-warp-prism');
         card.style.filter = 'none';
         card.style.transform = 'none';
         card.style.boxShadow = 'none';
         if (prism) prism.style.opacity = '0';
 
-        if (mode === 'off' || ratio === 0) return;
+        if (mode === 'off' || r === 0) return;
+        const curveAngle = (i - 1.5) * 14 * r;
 
         if (mode === 'glow') {
-          card.style.filter = `brightness(${(1 + ratio * 0.35).toFixed(2)}) saturate(${(
-            1 + ratio * 0.6
-          ).toFixed(2)}) contrast(${(1 + ratio * 0.12).toFixed(2)})`;
-          card.style.boxShadow = `0 0 ${Math.round(ratio * 28)}px rgba(125, 211, 252, ${(
-            0.2 + ratio * 0.35
-          ).toFixed(2)})`;
+          card.style.filter = `brightness(${(1 + r * 0.4).toFixed(2)}) saturate(${(1 + r * 0.65).toFixed(2)})`;
+          card.style.boxShadow = `0 0 ${Math.round(r * 34)}px rgba(255, 255, 255, ${(0.18 + r * 0.28).toFixed(2)})`;
         } else if (mode === 'prism') {
-          const hue = Math.round(ratio * 52 * (index % 2 === 0 ? 1 : -1));
-          card.style.filter = `hue-rotate(${hue}deg) saturate(${(1 + ratio * 0.9).toFixed(2)})`;
-          card.style.transform = `perspective(1100px) skewX(${(
-            ratio * (index % 2 === 0 ? -3.5 : 3.5)
-          ).toFixed(2)}deg)`;
+          card.style.filter = `hue-rotate(${Math.round(r * 55 * (i % 2 === 0 ? 1 : -1))}deg) saturate(${(1 + r * 0.95).toFixed(2)})`;
+          card.style.transform = `perspective(1100px) rotateY(${curveAngle.toFixed(1)}deg)`;
           if (prism) {
             prism.style.opacity = '1';
-            prism.style.background = `linear-gradient(125deg, rgba(56,189,248,${(
-              ratio * 0.28
-            ).toFixed(2)}), transparent 48%, rgba(244,114,182,${(ratio * 0.28).toFixed(2)}))`;
+            prism.style.background = `linear-gradient(130deg, rgba(56,189,248,${(r * 0.32).toFixed(2)}), transparent 48%, rgba(244,114,182,${(r * 0.32).toFixed(2)}))`;
           }
         } else if (mode === 'wave') {
-          const dir = index % 2 === 0 ? 1 : -1;
-          card.style.transform = `perspective(1100px) rotateY(${(ratio * 15 * dir).toFixed(
-            2
-          )}deg) rotateX(${(ratio * 6 * (index < 2 ? 1 : -1)).toFixed(2)}deg)`;
-          card.style.filter = 'url(#coastal-wave-filter)';
+          card.style.transform = `perspective(1000px) rotateY(${(curveAngle * 1.4).toFixed(1)}deg) scale(${(1 + r * 0.04).toFixed(3)})`;
+          card.style.filter = 'url(#x-wave-filter)';
         }
       });
     }
 
-    modesWrap.querySelectorAll('.dock-btn').forEach((btn) => {
+    modesWrap.querySelectorAll('.x-dock-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         mode = btn.dataset.mode;
-        modesWrap.querySelectorAll('.dock-btn').forEach((b) => b.classList.remove('is-active'));
+        modesWrap.querySelectorAll('.x-dock-btn').forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
-        applyEffects();
+        update();
       });
     });
 
     slider.addEventListener('input', () => {
       intensity = parseInt(slider.value, 10);
       if (mode === 'off' && intensity > 0) {
-        mode = 'glow';
-        modesWrap.querySelectorAll('.dock-btn').forEach((b) => {
-          b.classList.toggle('is-active', b.dataset.mode === 'glow');
-        });
+        mode = 'prism';
+        modesWrap.querySelectorAll('.x-dock-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.mode === 'prism'));
       }
-      applyEffects();
+      update();
     });
 
-    applyEffects();
+    update();
   }
 
   /* ========================================================================
-     SECTION 7: INTERACTIVE AI CONCIERGE + LIVE SYNCED PREVIEW
+     SCENE 7 (00:28–00:33): "NHẮN MỘT CÂU -> BIỂN BẮC LO"
      ======================================================================== */
-  function initAIConcierge() {
-    const logEl = document.getElementById('chat-log');
-    const formEl = document.getElementById('chat-form');
-    const inputEl = document.getElementById('chat-input');
-    const chipsWrap = document.getElementById('chat-chips');
-    const ribbonEl = document.getElementById('ai-ribbon-orbit');
-    const previewEl = document.getElementById('ai-itinerary-box');
-    if (!logEl || !formEl || !previewEl) return;
+  function initConcierge() {
+    const msgs = document.getElementById('x-chat-messages');
+    const chips = document.getElementById('x-chat-chips');
+    const form = document.getElementById('x-chat-form');
+    const input = document.getElementById('x-chat-input');
+    const liveRing = document.getElementById('x-live-ring');
+    const inspector = document.getElementById('x-live-inspector');
+    if (!msgs || !form || !inspector) return;
 
-    // Populate rotating 3D curved photo ribbon
-    if (ribbonEl) {
-      const items = DATA.RING_CARDS.slice(0, 6);
-      const step = 360 / items.length;
-      ribbonEl.innerHTML = items
-        .map(
-          (card, idx) => `
-          <div class="ribbon-tile" style="transform: rotateY(${idx * step}deg) translateZ(165px);">
-            <img src="${card.image}" alt="${card.title}" loading="lazy" />
-          </div>
-        `
-        )
+    if (liveRing) {
+      const subset = DATA.RING_GALLERY.slice(0, 8);
+      const step = 360 / subset.length;
+      liveRing.innerHTML = subset
+        .map((c, i) => `<div class="x-live-tile" style="transform: rotateY(${i * step}deg) translateZ(145px);"><img src="${c.image}" alt="" /></div>`)
         .join('');
     }
 
-    function appendBubble(text, sender) {
-      const div = document.createElement('div');
-      div.className = `chat-bubble ${sender}`;
-      div.textContent = text;
-      logEl.appendChild(div);
-      logEl.scrollTop = logEl.scrollHeight;
+    function addMsg(text, who) {
+      const d = document.createElement('div');
+      d.className = `x-msg ${who}`;
+      d.textContent = text;
+      msgs.appendChild(d);
+      msgs.scrollTop = msgs.scrollHeight;
     }
 
-    function renderPreview(preview) {
-      previewEl.innerHTML = `
-        <div class="itinerary-top">
-          <div class="itinerary-thumb"><img src="${preview.heroImage}" alt="${preview.title}" /></div>
-          <div>
-            <small>Gợi ý đồng bộ theo câu hỏi</small>
-            <h4>${preview.title}</h4>
-            <p>${preview.region}</p>
-          </div>
-        </div>
-        <div class="itinerary-stats">
-          <div class="itinerary-stat">
-            <span>Ngân sách 2026</span>
-            <strong>${preview.budget}</strong>
-          </div>
-          <div class="itinerary-stat">
-            <span>Thời lượng gợi ý</span>
-            <strong>${preview.duration}</strong>
-          </div>
-        </div>
-        <ul class="itinerary-list">
-          ${preview.highlights.map((h) => `<li>${h}</li>`).join('')}
-        </ul>
-        <div class="itinerary-foods">
-          ${preview.foods.map((f) => `<span>${f}</span>`).join('')}
-        </div>
+    function updateInspector(query, reply) {
+      inspector.innerHTML = `
+        <small>Kết quả đồng bộ trực tiếp</small>
+        <h4>${query}</h4>
+        <p>${reply.split('\n').slice(0, 3).join('<br/>')}</p>
       `;
     }
 
-    function submitQuery(query) {
-      const trimmed = (query || '').trim();
-      if (!trimmed) return;
-      appendBubble(trimmed, 'user');
-      const res = DATA.generateAIResponse(trimmed);
+    function ask(q) {
+      const text = (q || '').trim();
+      if (!text) return;
+      addMsg(text, 'user');
       setTimeout(() => {
-        appendBubble(res.reply, 'ai');
-        renderPreview(res.preview);
-      }, 180);
+        const ans = DATA.generateBotReply(text);
+        addMsg(ans, 'bot');
+        updateInspector(text, ans);
+      }, 260);
     }
 
-    // Initial welcome + default preview
-    appendBubble(
-      'Xin chào! Mình là Trợ lý Vùng Biển Bắc AI. Hãy chọn một gợi ý nhanh bên dưới hoặc nhập câu hỏi về 5 vùng biển miền Bắc, lịch trình và chi phí 2026 nhé.',
-      'ai'
-    );
-    renderPreview(DATA.generateAIResponse('Lịch trình Cô Tô 3N2Đ hết bao nhiêu?').preview);
+    const intro = 'Xin chào! Mình là Trợ lý AI của Văn Hoá & Du Lịch vùng biển Bắc. Nhắn một câu hỏi hoặc chọn nhanh gợi ý bên dưới để xem ngay lịch trình & bảng giá 2026.';
+    addMsg(intro, 'bot');
+    updateInspector('Gợi ý lịch trình 2N1Đ Cát Bà dưới 3 triệu?', DATA.generateBotReply('Gợi ý lịch trình 2N1Đ Cát Bà dưới 3 triệu?'));
 
-    formEl.addEventListener('submit', (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      submitQuery(inputEl.value);
-      inputEl.value = '';
+      ask(input.value);
+      input.value = '';
     });
-
-    if (chipsWrap) {
-      chipsWrap.querySelectorAll('.prompt-chip').forEach((chip) => {
-        chip.addEventListener('click', () => submitQuery(chip.dataset.query));
-      });
+    if (chips) {
+      chips.querySelectorAll('.x-qchip').forEach((c) => c.addEventListener('click', () => ask(c.dataset.q)));
     }
   }
 
   /* ========================================================================
-     SECTION 8: CENTER PHONE SCROLLABLE MINI-PREVIEW
+     SCENE 8 (00:34–00:36): CENTER IPHONE SCROLLABLE PREVIEW
      ======================================================================== */
   function initPhoneFeed() {
-    const feed = document.getElementById('phone-scroll-feed');
+    const feed = document.getElementById('x-phone-feed');
     if (!feed) return;
-
-    feed.innerHTML =
-      `
-      <div class="phone-feed-hero">
-        <small>5 Vùng Biển 2026</small>
-        <p>Tra cứu văn hóa &amp; giá ngay tại bãi biển</p>
-      </div>
-    ` +
-      DATA.PROVINCES.map(
-        (p) => `
-        <div class="phone-feed-card">
-          <div class="phone-feed-img">
-            <img src="${p.heroImage}" alt="${p.name}" loading="lazy" />
-            <span>${p.order} • ${p.shortName}</span>
-          </div>
-          <div class="phone-feed-body">
-            <small>${p.mergerBadge}</small>
-            <strong>${p.cost.rangeLabel}</strong>
-            <p>${p.food.map((f) => f.name).join(' • ')}</p>
-          </div>
+    feed.innerHTML = DATA.PROVINCES.map(
+      (p) => `
+      <div class="x-pf-card">
+        <img src="${p.heroImage}" alt="${p.name}" loading="lazy" />
+        <div class="x-pf-body">
+          <small>${p.order} • ${p.mergerNote}</small>
+          <strong>${p.name}</strong>
+          <p>${p.costGuide.summary}</p>
         </div>
-      `
-      ).join('');
+      </div>
+    `
+    ).join('');
   }
 
   /* ========================================================================
-     SECTION 9: 3-COLUMN COST GRID + QUICK CALCULATOR DRAWER
+     SCENE 9 (00:37–00:38): 3D DARK RING + CLICKABLE CULTURAL GRID
      ======================================================================== */
-  function initCostComparison() {
-    const grid = document.getElementById('cost-grid');
-    const drawer = document.getElementById('calc-drawer');
-    const toggleBtn = document.getElementById('toggle-calc-btn');
-    const toggleText = document.getElementById('toggle-calc-text');
-    const closeBtn = document.getElementById('close-calc-btn');
-    const tierBtnsWrap = document.getElementById('calc-tier-btns');
-    const peopleInput = document.getElementById('calc-people');
-    const peopleVal = document.getElementById('calc-people-val');
-    const daysGrid = document.getElementById('calc-days-grid');
-    const daysVal = document.getElementById('calc-days-val');
-    const summaryEl = document.getElementById('calc-summary');
-    if (!grid || !drawer) return;
+  function initCultureHub() {
+    const darkRing = document.getElementById('x-dark-ring');
+    const filters = document.getElementById('x-bento-filters');
+    const grid = document.getElementById('x-culture-grid');
 
-    let selectedTierId = 'ha-tang-lon';
-    let people = 2;
-    let days = 2;
-
-    function setDrawer(open) {
-      drawer.hidden = !open;
-      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(open));
-      if (toggleText) toggleText.textContent = open ? 'Thu gọn máy tính dự toán' : 'Máy tính dự toán nhanh';
+    if (darkRing) {
+      const items = DATA.RING_GALLERY.slice(0, 8);
+      const step = 360 / items.length;
+      darkRing.innerHTML = items
+        .map((c, i) => `<div class="x-live-tile" style="transform: rotateY(${i * step}deg) translateZ(150px);"><img src="${c.image}" alt="" /></div>`)
+        .join('');
     }
 
-    function renderCalculator() {
-      const tier = DATA.COST_TIERS.find((t) => t.id === selectedTierId) || DATA.COST_TIERS[1];
-      const nights = Math.max(0, days - 1);
-      const transportTotal = tier.transportPerPerson * people;
-      const stayTotal = nights > 0 ? tier.stayPerNightPerPerson * nights * people : 20000 * people;
-      const foodTotal = tier.baseDailyPerPerson * days * people;
-      const grandTotal = transportTotal + stayTotal + foodTotal;
-      const perPerson = grandTotal / people;
+    if (!grid || !filters) return;
+    let cat = 'all';
 
-      if (peopleVal) peopleVal.textContent = `${people} người`;
-      if (daysVal) daysVal.textContent = days === 1 ? '1 ngày' : `${days}N${nights}Đ`;
-
-      if (tierBtnsWrap) {
-        tierBtnsWrap.innerHTML = DATA.COST_TIERS.map(
-          (t) => `
-          <button type="button" class="calc-tier-btn ${t.id === selectedTierId ? 'is-active' : ''}" data-tier="${t.id}">
-            <small>${t.badge}</small>
-            <strong>${t.title}</strong>
-          </button>
+    function renderGrid() {
+      const list = cat === 'all' ? DATA.CULTURE_BENTO_ITEMS : DATA.CULTURE_BENTO_ITEMS.filter((x) => x.category === cat);
+      grid.innerHTML = list
+        .map(
+          (item) => `
+          <article class="x-cul-card" data-id="${item.id}" tabindex="0" role="button">
+            <img src="${item.image}" alt="${item.title}" loading="lazy" />
+            <div class="x-cul-scrim"></div>
+            <div class="x-cul-body">
+              <small>${item.categoryLabel} • ${item.province}</small>
+              <h4>${item.title}</h4>
+              <span>Đọc chi tiết →</span>
+            </div>
+          </article>
         `
-        ).join('');
+        )
+        .join('');
 
-        tierBtnsWrap.querySelectorAll('.calc-tier-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            selectedTierId = btn.dataset.tier;
-            renderCalculator();
-          });
+      grid.querySelectorAll('.x-cul-card').forEach((card) => {
+        card.addEventListener('click', () => openCultureModal(card.dataset.id));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCultureModal(card.dataset.id); }
         });
-      }
-
-      if (summaryEl) {
-        summaryEl.innerHTML = `
-          <small>Dự toán • ${tier.title}</small>
-          <div class="calc-total">${formatVND(grandTotal)}</div>
-          <p class="calc-per">Trung bình <strong>${formatVND(perPerson)}</strong> / người (${people} người • ${
-            days === 1 ? '1 ngày' : `${days}N${nights}Đ`
-          })</p>
-          <div class="calc-breakdown">
-            <div><span>Di chuyển / tàu phà</span><strong>${formatVND(transportTotal)}</strong></div>
-            <div><span>${nights > 0 ? `Lưu trú (${nights} đêm)` : 'Tắm tráng & gửi xe'}</span><strong>${formatVND(stayTotal)}</strong></div>
-            <div><span>Ăn uống hải sản &amp; đi lại tại chỗ</span><strong>${formatVND(foodTotal)}</strong></div>
-          </div>
-        `;
-      }
+      });
     }
 
-    grid.innerHTML = DATA.COST_TIERS.map(
-      (tier) => `
-      <article class="cost-col ${tier.featured ? 'is-featured' : ''}">
+    filters.querySelectorAll('.x-filter-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cat = btn.dataset.cat;
+        filters.querySelectorAll('.x-filter-chip').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        renderGrid();
+      });
+    });
+
+    renderGrid();
+  }
+
+  /* ========================================================================
+     SCENE 10 (00:39–00:40): 3-COLUMN PRICING + SMART BUDGET CALCULATOR
+     ======================================================================== */
+  function initPricingAndCalculator() {
+    const pricingGrid = document.getElementById('x-pricing-grid');
+    const drawer = document.getElementById('x-calc-drawer');
+    const routeSel = document.getElementById('calc-route');
+    const durGroup = document.getElementById('calc-duration-group');
+    const styleGroup = document.getElementById('calc-style-group');
+    const gSlider = document.getElementById('calc-guests-slider');
+    const gDisplay = document.getElementById('calc-guests-display');
+    const minus = document.getElementById('guest-minus');
+    const plus = document.getElementById('guest-plus');
+    const addonsWrap = document.getElementById('calc-addons-grid');
+    const resultEl = document.getElementById('calc-result');
+    if (!pricingGrid || !drawer || !routeSel || !addonsWrap || !resultEl) return;
+
+    let routeId = DATA.CALCULATOR_ROUTES[2].id;
+    let days = 2;
+    let style = 'trung-binh';
+    let guests = 2;
+    let checked = new Set(DATA.CALCULATOR_ROUTES[2].defaultAddons);
+
+    pricingGrid.innerHTML = DATA.PRICING_COLUMNS.map(
+      (col) => `
+      <article class="x-price-col">
         <div>
-          <div class="cost-col-top">
-            <span class="cost-badge">${tier.badge}</span>
-            <span class="cost-ref-code">2026 REF</span>
-          </div>
-          <h3>${tier.title}</h3>
-          <p class="cost-dest">${tier.destinations}</p>
-          <div class="cost-price-block">
-            <strong>${tier.priceRange}</strong>
-            <span>${tier.unitLabel}</span>
-          </div>
-          <p class="cost-desc">${tier.description}</p>
-          <ul class="cost-list">
-            ${tier.highlights.map((h) => `<li>${h}</li>`).join('')}
+          <div class="x-price-eyebrow">${col.eyebrow}</div>
+          <h3>${col.title}</h3>
+          <div class="x-price-val">${col.price}</div>
+          <p class="x-price-sub">${col.sub}</p>
+          <ul class="x-price-list">
+            ${col.points.map((pt) => `<li>• ${pt}</li>`).join('')}
           </ul>
         </div>
-        <button type="button" class="cost-col-btn" data-open-tier="${tier.id}">
-          Ước tính nhóm này →
+        <button type="button" class="x-price-btn ${col.darkBtn ? 'is-dark' : ''}" data-open-style="${col.id}">
+          ${col.cta}
         </button>
       </article>
     `
     ).join('');
 
-    grid.querySelectorAll('[data-open-tier]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedTierId = btn.dataset.openTier;
-        setDrawer(true);
-        renderCalculator();
-        drawer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    });
+    routeSel.innerHTML = DATA.CALCULATOR_ROUTES.map(
+      (r) => `<option value="${r.id}" ${r.id === routeId ? 'selected' : ''}>${r.label}</option>`
+    ).join('');
 
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => setDrawer(drawer.hidden));
-    }
-    if (closeBtn) {
-      closeBtn.addEventListener('click', () => setDrawer(false));
-    }
-    if (peopleInput) {
-      peopleInput.addEventListener('input', () => {
-        people = parseInt(peopleInput.value, 10) || 2;
-        renderCalculator();
-      });
-    }
-    if (daysGrid) {
-      daysGrid.querySelectorAll('.day-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          days = parseInt(btn.dataset.days, 10) || 2;
-          daysGrid.querySelectorAll('.day-btn').forEach((b) => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-          renderCalculator();
+    function renderAddons() {
+      addonsWrap.innerHTML = DATA.CALCULATOR_ADDONS.map(
+        (ad) => `
+        <label class="x-addon-item">
+          <input type="checkbox" value="${ad.id}" ${checked.has(ad.id) ? 'checked' : ''} />
+          <span>${ad.label}</span>
+        </label>
+      `
+      ).join('');
+      addonsWrap.querySelectorAll('input').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) checked.add(cb.value);
+          else checked.delete(cb.value);
+          calc();
         });
       });
     }
 
-    renderCalculator();
-  }
+    function calc() {
+      const route = DATA.CALCULATOR_ROUTES.find((r) => r.id === routeId) || DATA.CALCULATOR_ROUTES[0];
+      const nights = Math.max(0, days - 1);
 
-  /* ========================================================================
-     SECTION 10: TRANSPARENCY MODAL
-     ======================================================================== */
-  function initTransparencyModal() {
-    const modal = document.getElementById('transparency-modal');
-    const openBtn = document.getElementById('open-transparency-btn');
-    const closeBtn = document.getElementById('close-transparency-btn');
-    const confirmBtn = document.getElementById('confirm-transparency-btn');
-    const tbody = document.getElementById('modal-credits-body');
-    if (!modal) return;
+      let trans = route.transportBase * guests;
+      let stay = nights > 0 ? route.stayPerNight[style] * nights * guests : 25000 * guests;
+      let food = route.foodPerDay[style] * days * guests;
+      let act = 0;
 
-    if (tbody) {
-      tbody.innerHTML = DATA.COMPARISON_SPOTS.map(
-        (s) => `
-        <tr>
-          <td><strong>${s.label} (${s.province})</strong></td>
-          <td>${s.oldCredit} • ${s.newCredit}</td>
-        </tr>
-      `
-      ).join('');
+      DATA.CALCULATOR_ADDONS.forEach((ad) => {
+        if (!checked.has(ad.id)) return;
+        const c = ad.pricePerPerson * guests;
+        if (ad.group === 'transport') trans += c;
+        else act += c;
+      });
+
+      const total = trans + stay + food + act;
+      const per = total / guests;
+      const pT = Math.round((trans / total) * 100);
+      const pS = Math.round((stay / total) * 100);
+      const pF = Math.round((food / total) * 100);
+      const pA = Math.max(0, 100 - pT - pS - pF);
+
+      if (gDisplay) gDisplay.textContent = `${guests} người`;
+      if (gSlider) gSlider.value = String(guests);
+
+      resultEl.innerHTML = `
+        <span class="x-res-kicker">${route.label}</span>
+        <div class="x-res-total">${formatVND(total)}</div>
+        <p class="x-res-sub">Bình quân <strong>${formatVND(per)}</strong> / người (${guests} người • ${days === 1 ? 'Trong ngày' : `${days}N${nights}Đ`})</p>
+        <div class="x-prog-list">
+          <div>
+            <div class="x-prog-head"><span>Di chuyển &amp; Tàu/Cáp (${pT}%)</span><strong>${formatVND(trans)}</strong></div>
+            <div class="x-prog-track"><div class="x-prog-bar" style="width:${pT}%;background:#38BDF8"></div></div>
+          </div>
+          <div>
+            <div class="x-prog-head"><span>Lưu trú (${pS}%)</span><strong>${formatVND(stay)}</strong></div>
+            <div class="x-prog-track"><div class="x-prog-bar" style="width:${pS}%;background:#FBBF24"></div></div>
+          </div>
+          <div>
+            <div class="x-prog-head"><span>Ăn uống &amp; Hải sản (${pF}%)</span><strong>${formatVND(food)}</strong></div>
+            <div class="x-prog-track"><div class="x-prog-bar" style="width:${pF}%;background:#FB923C"></div></div>
+          </div>
+          <div>
+            <div class="x-prog-head"><span>Vé tham quan &amp; Vui chơi (${pA}%)</span><strong>${formatVND(act)}</strong></div>
+            <div class="x-prog-track"><div class="x-prog-bar" style="width:${pA}%;background:#34D399"></div></div>
+          </div>
+        </div>
+      `;
     }
 
-    const open = () => { modal.hidden = false; };
-    const close = () => { modal.hidden = true; };
+    pricingGrid.querySelectorAll('[data-open-style]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        style = btn.dataset.openStyle;
+        if (styleGroup) {
+          styleGroup.querySelectorAll('.x-seg-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.style === style));
+        }
+        drawer.hidden = false;
+        calc();
+        drawer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
 
-    if (openBtn) openBtn.addEventListener('click', open);
-    if (closeBtn) closeBtn.addEventListener('click', close);
-    if (confirmBtn) confirmBtn.addEventListener('click', close);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) close();
+    routeSel.addEventListener('change', () => {
+      routeId = routeSel.value;
+      const r = DATA.CALCULATOR_ROUTES.find((x) => x.id === routeId);
+      checked = new Set(r ? r.defaultAddons : []);
+      renderAddons();
+      calc();
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.hidden) close();
-    });
+
+    if (durGroup) {
+      durGroup.querySelectorAll('.x-seg-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          days = parseInt(b.dataset.days, 10) || 2;
+          durGroup.querySelectorAll('.x-seg-btn').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+          calc();
+        });
+      });
+    }
+    if (styleGroup) {
+      styleGroup.querySelectorAll('.x-seg-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          style = b.dataset.style;
+          styleGroup.querySelectorAll('.x-seg-btn').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+          calc();
+        });
+      });
+    }
+    if (gSlider) gSlider.addEventListener('input', () => { guests = parseInt(gSlider.value, 10) || 2; calc(); });
+    if (minus) minus.addEventListener('click', () => { guests = Math.max(1, guests - 1); calc(); });
+    if (plus) plus.addEventListener('click', () => { guests = Math.min(20, guests + 1); calc(); });
+
+    renderAddons();
+    calc();
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initNavbar();
-    initHero3D();
+    initNavAndTransparency();
+    initHeroScatter();
     initRingAndIsometric();
     initProvinceStepper();
     initHeritageFan();
-    initBeforeAfterStudio();
-    initDistortionPlayground();
-    initAIConcierge();
+    initStudioBeforeAfter();
+    initWarpPlayground();
+    initConcierge();
     initPhoneFeed();
-    initCostComparison();
-    initTransparencyModal();
+    initCultureHub();
+    initPricingAndCalculator();
   });
 })();
