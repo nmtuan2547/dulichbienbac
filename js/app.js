@@ -1,7 +1,7 @@
 /**
- * VĂN HOÁ & DU LỊCH VÙNG BIỂN BẮC
- * 10-Scene Scroll-Driven 3D Choreography (Reverse-engineered from reference video)
- * Pure Vanilla JavaScript — Zero build step, 60fps requestAnimationFrame
+ * VĂN HOÁ & DU LỊCH BIỂN VIỆT NAM (BẮC – TRUNG – NAM)
+ * 4-Page Interactive Experience + 3 Major Regions Explorer (46 Beaches) + Bottom-Right Floating AI Chatbot
+ * Pure Vanilla JavaScript — Zero build step
  */
 (function () {
   const DATA = window.SONG_BAC_DATA;
@@ -9,6 +9,14 @@
 
   function formatVND(val) {
     return new Intl.NumberFormat('vi-VN').format(Math.round(val)) + ' VNĐ';
+  }
+
+  function normalizeText(str) {
+    return (str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd');
   }
 
   /* ========================================================================
@@ -74,10 +82,11 @@
         'EAUT Web Creative Challenge 2027 • Chủ đề 04',
         'Minh Bạch Sử Dụng AI & Nguồn Tư Liệu',
         `
-          <p style="margin-top:0">Dự án <strong>Văn Hoá &amp; Du Lịch vùng biển Bắc</strong> được xây dựng hoàn toàn bằng <strong>HTML5, CSS3 3D &amp; JavaScript thuần</strong> với bố cục biên đạo chuyển động 3D phân tích từ video tham chiếu.</p>
-          <p><strong>1. Minh bạch công cụ AI:</strong> AI Coding hỗ trợ dựng kiến trúc 10 phân cảnh 3D (<code>preserve-3d</code>, vòng xoay trụ, studio đổi màu, hiệu ứng quang học SVG và dự toán 2026); bộ ảnh minh họa Xưa &amp; Nay trong thư mục <code>images/</code> được gắn nhãn rõ ràng kèm liên kết đối chiếu tới báo chí chính thống.</p>
-          <p><strong>2. Nguồn tư liệu nghiên cứu 5 tỉnh (2025–2026):</strong> Báo Quảng Ninh (tư liệu 1991, 1994), VnExpress (ảnh lật Đồ Sơn &amp; Sầm Sơn 100 năm, biển vô cực Quang Lang), Báo Nhân Dân, Báo Dân Việt (Nhà thờ đổ Hải Lý 2026), Báo Lao Động, Báo Thanh Hóa, Báo Hải Phòng, Cục Du lịch Quốc gia &amp; Wikimedia Commons.</p>
-          <div class="x-modal-tip"><strong>🔒 Cam kết quyền riêng tư:</strong> Toàn bộ Trợ lý AI và Bộ tính chi phí xử lý 100% tại trình duyệt người dùng, không thu thập hay lưu trữ dữ liệu cá nhân.</div>
+          <p style="margin-top:0">Dự án <strong>Văn Hoá &amp; Du Lịch Biển Việt Nam (Bắc – Trung – Nam)</strong> được xây dựng hoàn toàn bằng <strong>HTML5, CSS3 3D &amp; JavaScript thuần</strong> gồm 4 chuyên trang cốt lõi và Trợ lý Chatbot nổi ở góc dưới bên phải.</p>
+          <p><strong>1. Cấu trúc nội dung 3 miền (46 bãi biển &amp; đảo chi tiết):</strong> Phần I Biển Miền Bắc (5 tỉnh/thành – 15 bãi biển), Phần II Biển Miền Trung (3 tiểu vùng – 24 bãi biển/vịnh/đảo), Phần III Biển Miền Nam (7 bãi biển lớn nổi tiếng).</p>
+          <p><strong>2. Minh bạch công cụ AI &amp; nguồn ảnh:</strong> AI Coding hỗ trợ thiết kế giao diện, hiệu ứng 3D CSS, thanh kéo Xưa &amp; Nay, bộ tính chi phí 2026 và chatbot góc dưới phải; kết hợp ảnh bìa Vịnh Hạ Long do nhóm cung cấp cùng ảnh cảnh quan minh họa tạo bởi AI.</p>
+          <p><strong>3. Nguồn tư liệu nghiên cứu 2025–2026:</strong> Cục Du lịch Quốc gia Việt Nam, Báo Quảng Ninh, Báo Hải Phòng, Báo Dân Việt, Báo Thanh Hóa, VnExpress, Traveloka, Forbes, UNESCO &amp; Wikimedia Commons.</p>
+          <div class="x-modal-tip"><strong>🔒 Cam kết quyền riêng tư:</strong> Trợ lý Chatbot và Bộ dự toán chi phí xử lý 100% tại trình duyệt người dùng, không thu thập hay lưu trữ dữ liệu cá nhân.</div>
         `
       );
     };
@@ -89,7 +98,105 @@
   }
 
   /* ========================================================================
-     SCENE 1 (00:00–00:01): HERO 3D SCATTERED DEPTH-OF-FIELD CARDS
+     FLOATING AI CHATBOT AT BOTTOM-RIGHT CORNER (ALL 4 PAGES)
+     ======================================================================== */
+  function initFloatingChatbot() {
+    if (document.getElementById('x-bot-widget')) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'x-bot-widget';
+    wrap.id = 'x-bot-widget';
+    wrap.innerHTML = `
+      <div class="x-bot-panel" id="x-bot-panel" hidden role="dialog" aria-label="Trợ lý AI Biển Việt Nam">
+        <div class="x-bot-head">
+          <div>
+            <strong>Trợ lý AI Biển Việt Nam</strong>
+            <small>Tra cứu nhanh 46 bãi biển Bắc – Trung – Nam &amp; giá 2026</small>
+          </div>
+          <button type="button" class="x-bot-close" id="x-bot-close" aria-label="Đóng chatbot">×</button>
+        </div>
+        <div class="x-bot-msgs" id="x-bot-msgs" aria-live="polite"></div>
+        <div class="x-bot-chips" id="x-bot-chips">
+          <button type="button" class="x-bot-chip" data-q="Biển Miền Bắc có những bãi nào?">Biển Miền Bắc</button>
+          <button type="button" class="x-bot-chip" data-q="Biển Miền Trung có những bãi nào?">Biển Miền Trung</button>
+          <button type="button" class="x-bot-chip" data-q="Biển Miền Nam có những bãi nào?">Biển Miền Nam</button>
+          <button type="button" class="x-bot-chip" data-q="Ghềnh Đá Đĩa Phú Yên có gì?">Ghềnh Đá Đĩa</button>
+          <button type="button" class="x-bot-chip" data-q="Bãi Đầm Trầu Côn Đảo giá bao nhiêu?">Đầm Trầu Côn Đảo</button>
+          <button type="button" class="x-bot-chip" data-q="Mặt bằng chi phí đi biển 2026?">Chi phí 2026</button>
+        </div>
+        <form class="x-bot-form" id="x-bot-form">
+          <input type="text" id="x-bot-input" placeholder="Gõ tên bãi biển: Trà Cổ, Mỹ Khê, Kỳ Co, Bãi Trường..." autocomplete="off" />
+          <button type="submit" aria-label="Gửi tin nhắn">↑</button>
+        </form>
+      </div>
+      <button type="button" class="x-bot-fab" id="x-bot-fab" aria-expanded="false" aria-controls="x-bot-panel">
+        <span class="x-bot-fab-dot" aria-hidden="true"></span>
+        <span>Hỏi AI Biển Việt</span>
+      </button>
+    `;
+
+    document.body.appendChild(wrap);
+
+    const fab = document.getElementById('x-bot-fab');
+    const panel = document.getElementById('x-bot-panel');
+    const closeBtn = document.getElementById('x-bot-close');
+    const msgs = document.getElementById('x-bot-msgs');
+    const chips = document.getElementById('x-bot-chips');
+    const form = document.getElementById('x-bot-form');
+    const input = document.getElementById('x-bot-input');
+
+    function addMsg(text, who) {
+      const d = document.createElement('div');
+      d.className = `x-bot-msg ${who}`;
+      d.textContent = text;
+      msgs.appendChild(d);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    addMsg(
+      'Xin chào! Mình là Trợ lý AI Biển Việt Nam 🌊.\nBạn có thể hỏi chi tiết về bất kỳ bãi biển nào trong 3 miền Bắc – Trung – Nam (VD: Trà Cổ, Cát Bà, Cửa Lò, Lăng Cô, Mỹ Khê, Lý Sơn, Kỳ Co, Vĩnh Hy, Mũi Né, Bãi Trường, Vũng Tàu, Đầm Trầu, Ba Động)!',
+      'bot'
+    );
+
+    function toggle(openState) {
+      const next = typeof openState === 'boolean' ? openState : panel.hidden;
+      panel.hidden = !next;
+      fab.setAttribute('aria-expanded', String(next));
+      if (next && input) setTimeout(() => input.focus(), 80);
+    }
+
+    fab.addEventListener('click', () => toggle());
+    closeBtn.addEventListener('click', () => toggle(false));
+
+    function ask(q) {
+      const text = (q || '').trim();
+      if (!text) return;
+      addMsg(text, 'user');
+      const typing = document.createElement('div');
+      typing.className = 'x-bot-msg bot';
+      typing.textContent = 'Đang tra cứu hồ sơ 3 miền...';
+      msgs.appendChild(typing);
+      msgs.scrollTop = msgs.scrollHeight;
+
+      setTimeout(() => {
+        typing.remove();
+        addMsg(DATA.generateBotReply(text), 'bot');
+      }, 260);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      ask(input.value);
+      input.value = '';
+    });
+
+    chips.querySelectorAll('.x-bot-chip').forEach((btn) => {
+      btn.addEventListener('click', () => ask(btn.dataset.q));
+    });
+  }
+
+  /* ========================================================================
+     HOME: HERO 3D SCATTERED DEPTH-OF-FIELD CARDS
      ======================================================================== */
   function initHeroScatter() {
     const scatter = document.getElementById('x-hero-scatter');
@@ -97,10 +204,10 @@
     if (!scatter || !hero) return;
 
     const cards = [
-      { img: 'images/quangninh_nay.jpg', style: 'top:54%;left:4%;width:144px;height:98px;', dof: 'dof-sharp', rot: -8, f: 22, hide: false },
-      { img: 'images/haiphong_nay.jpg', style: 'top:52%;right:4%;width:146px;height:100px;', dof: 'dof-sharp', rot: 7, f: -22, hide: false },
-      { img: 'images/hungyen_nay.jpg', style: 'bottom:22%;left:15%;width:128px;height:86px;', dof: 'dof-soft', rot: 5, f: 16, hide: true },
-      { img: 'images/ninhbinh_nay.jpg', style: 'bottom:23%;right:15%;width:130px;height:88px;', dof: 'dof-soft', rot: -6, f: -16, hide: true }
+      { img: 'images/haiphong_nay.jpg', style: 'top:54%;left:4%;width:144px;height:98px;', dof: 'dof-sharp', rot: -8, f: 22, hide: false },
+      { img: 'images/danang_mykhe.jpg', style: 'top:52%;right:4%;width:146px;height:100px;', dof: 'dof-sharp', rot: 7, f: -22, hide: false },
+      { img: 'images/phuyen_ghenhdadia.jpg', style: 'bottom:22%;left:15%;width:128px;height:86px;', dof: 'dof-soft', rot: 5, f: 16, hide: true },
+      { img: 'images/phuquoc_condao.jpg', style: 'bottom:23%;right:15%;width:130px;height:88px;', dof: 'dof-soft', rot: -6, f: -16, hide: true }
     ];
 
     scatter.innerHTML = cards
@@ -139,7 +246,7 @@
   }
 
   /* ========================================================================
-     SCENE 2 (00:02–00:06): 3D CYLINDRICAL RING -> ISOMETRIC WALL
+     HOME: 3D CYLINDRICAL RING -> ISOMETRIC WALL
      ======================================================================== */
   function initRingAndIsometric() {
     const stage = document.getElementById('x-ring-stage');
@@ -229,153 +336,224 @@
   }
 
   /* ========================================================================
-     SCENE 3 (00:08–00:14): VERTICAL TYPOGRAPHIC STEPPER + DYNAMIC STAGE
+     HOME: CENTER IPHONE SCROLLABLE PREVIEW (3 REGIONS)
      ======================================================================== */
-  function initProvinceStepper() {
-    const listEl = document.getElementById('x-stepper-list');
-    const stageEl = document.getElementById('x-stage-frame');
-    if (!listEl || !stageEl) return;
+  function initPhoneFeed() {
+    const feed = document.getElementById('x-phone-feed');
+    if (!feed) return;
 
-    let activeIdx = 0;
-    let activeTab = 'beaches';
+    const highlights = [
+      DATA.ALL_BEACHES.find((b) => b.id === 'bai-chay-tuan-chau'),
+      DATA.ALL_BEACHES.find((b) => b.id === 'cat-ba'),
+      DATA.ALL_BEACHES.find((b) => b.id === 'dong-chau'),
+      DATA.ALL_BEACHES.find((b) => b.id === 'my-khe'),
+      DATA.ALL_BEACHES.find((b) => b.id === 'ky-co'),
+      DATA.ALL_BEACHES.find((b) => b.id === 'ghenh-da-dia'),
+      DATA.ALL_BEACHES.find((b) => b.id === 'mn-mui-ne'),
+      DATA.ALL_BEACHES.find((b) => b.id === 'bai-truong-phu-quoc'),
+      DATA.ALL_BEACHES.find((b) => b.id === 'dam-trau-con-dao'),
+      DATA.ALL_BEACHES.find((b) => b.id === 'ba-dong')
+    ].filter(Boolean);
 
-    const TABS = [
-      { id: 'beaches', label: 'Bãi biển' },
-      { id: 'culture', label: 'Văn hóa & Lễ hội' },
-      { id: 'cuisine', label: 'Ẩm thực' },
-      { id: 'cost', label: 'Chi phí 2026' }
-    ];
-
-    function renderList() {
-      listEl.innerHTML = DATA.PROVINCES.map((p, i) => {
-        const active = i === activeIdx;
-        return `
-          <button type="button"
-                  class="x-step-row ${active ? 'is-active' : ''}"
-                  role="tab"
-                  aria-selected="${active}"
-                  data-idx="${i}">
-            <span class="x-step-arrow" aria-hidden="true">→</span>
-            <span>${p.name}</span>
-          </button>
-        `;
-      }).join('');
-
-      listEl.querySelectorAll('.x-step-row').forEach((btn) => {
-        const idx = parseInt(btn.dataset.idx, 10);
-        btn.addEventListener('click', () => { activeIdx = idx; renderList(); renderStage(); });
-        btn.addEventListener('mouseenter', () => {
-          if (window.innerWidth > 1024 && idx !== activeIdx) {
-            activeIdx = idx;
-            renderList();
-            renderStage();
-          }
-        });
-      });
-    }
-
-    function renderTabContent(p) {
-      if (activeTab === 'beaches') {
-        return p.beaches
-          .map(
-            (b) => `
-            <div class="x-info-item">
-              <div class="x-info-head">
-                <h4>${b.name}</h4>
-                <span class="x-info-meta">${b.meta}</span>
-              </div>
-              <p>${b.desc}</p>
-              ${b.warning ? `<div class="x-warn-note">⚠️ ${b.warning}</div>` : ''}
-            </div>
-          `
-          )
-          .join('');
-      }
-      if (activeTab === 'culture') {
-        return p.culture
-          .map(
-            (c) => `
-            <div class="x-info-item">
-              <div class="x-info-head">
-                <h4>${c.title}</h4>
-                <span class="x-info-meta">${c.badge}</span>
-              </div>
-              <p>${c.desc}</p>
-            </div>
-          `
-          )
-          .join('');
-      }
-      if (activeTab === 'cuisine') {
-        return p.cuisine
-          .map(
-            (f) => `
-            <div class="x-info-item">
-              <div class="x-info-head"><h4>${f.name}</h4></div>
-              <p>${f.desc}</p>
-            </div>
-          `
-          )
-          .join('');
-      }
-      return `
-        <div class="x-cost-strip">
-          <div>
-            <small>Dự trù 2N1Đ tham khảo 2025–2026</small>
-            <strong>${p.costGuide.summary}</strong>
-          </div>
-          <a href="chi-phi.html#bo-tinh" class="x-pill x-pill-light x-pill-sm">Mở bộ tính →</a>
+    feed.innerHTML = highlights
+      .map(
+        (b) => `
+      <div class="x-pf-card">
+        <img src="${b.image}" alt="${b.name}" loading="lazy" />
+        <div class="x-pf-body">
+          <small>${b.regionTitle} • ${b.province}</small>
+          <strong>${b.name}</strong>
+          <p>${b.budgetRange}</p>
         </div>
-        ${p.costGuide.items.map((l) => `<div class="x-info-item"><p>• ${l}</p></div>`).join('')}
-      `;
-    }
-
-    function renderStage() {
-      const p = DATA.PROVINCES[activeIdx];
-      stageEl.innerHTML = `
-        <div class="x-stage-visual">
-          <img src="${p.heroImage}" alt="${p.name}" />
-          <div class="x-stage-scrim"></div>
-          <div class="x-stage-badges">
-            <span class="x-stage-badge">${p.mergerNote}</span>
-          </div>
-          <div class="x-orbital-accent">${p.order} / 05<br/>${p.beaches.length} điểm</div>
-          <div class="x-stage-title-box">
-            <h3>${p.name}</h3>
-            <p>${p.tagline}</p>
-          </div>
-        </div>
-
-        <div class="x-stage-tabs" role="tablist">
-          ${TABS.map(
-            (t) => `
-            <button type="button" class="x-stab ${t.id === activeTab ? 'is-active' : ''}" data-tab="${t.id}">
-              ${t.label}
-            </button>
-          `
-          ).join('')}
-        </div>
-
-        <div class="x-stage-body">
-          ${renderTabContent(p)}
-        </div>
-      `;
-
-      stageEl.querySelectorAll('.x-stab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeTab = btn.dataset.tab;
-          renderStage();
-        });
-      });
-    }
-
-    renderList();
-    renderStage();
+      </div>
+    `
+      )
+      .join('');
   }
 
   /* ========================================================================
-     SCENE 4 (00:15–00:16): GIANT MARQUEE + CENTER 5-CARD HERITAGE FAN
+     PAGE VUNG-BIEN.HTML: 3 BIG REGIONAL SECTIONS (MIỀN BẮC • TRUNG • NAM)
      ======================================================================== */
+  function openBeachDossierModal(beachId) {
+    const b = DATA.ALL_BEACHES.find((x) => x.id === beachId);
+    if (!b) return;
+    const hc = b.historyCompare;
+    Modal.open(
+      `${b.regionTitle} • ${b.province}`,
+      b.name,
+      `
+        <img src="${b.image}" alt="${b.name}" class="x-modal-img" />
+        ${b.warning ? `<div class="x-warn-note" style="margin:0 0 12px">⚠️ ${b.warning}</div>` : ''}
+
+        <div class="x-dossier-section">
+          <h4>🌊 1. Nét đẹp của biển</h4>
+          <p>${b.beauty}</p>
+        </div>
+
+        <div class="x-dossier-section">
+          <h4>🏮 2. Văn hóa truyền thống &amp; Lễ hội</h4>
+          <p>${b.culture}</p>
+        </div>
+
+        <div class="x-dossier-section">
+          <h4>🦞 3. Ẩm thực đặc sản nổi bật</h4>
+          <p>${b.cuisine}</p>
+        </div>
+
+        <div class="x-dossier-section">
+          <h4>⏳ 4. Hình ảnh &amp; Dấu ấn Xưa – Nay (${hc.oldEra})</h4>
+          <div class="x-dossier-ba">
+            <div class="x-dossier-ba-card">
+              <img src="${hc.oldImage}" alt="${b.name} xưa" class="x-vintage-sepia" />
+              <div class="x-dossier-ba-cap">
+                <strong>Biển Xưa</strong>
+                ${hc.oldNote}
+              </div>
+            </div>
+            <div class="x-dossier-ba-card">
+              <img src="${hc.newImage}" alt="${b.name} nay" />
+              <div class="x-dossier-ba-cap">
+                <strong>Biển Nay (2026)</strong>
+                ${hc.newNote}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="x-dossier-section" style="margin-bottom:0">
+          <h4>💳 5. Chi phí dịch vụ du lịch tham khảo (2025–2026)</h4>
+          <p><strong>Dự trù phổ biến:</strong> ${b.budgetRange}</p>
+          <ul class="x-dossier-costs">
+            ${b.serviceCosts.map((c) => `<li>${c}</li>`).join('')}
+          </ul>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <a href="chi-phi.html#bo-tinh" class="x-pill x-pill-dark x-pill-sm">Mở bộ tính chi phí chi tiết →</a>
+            <a href="xua-nay.html" class="x-pill x-pill-light x-pill-sm">Mở Studio Xưa &amp; Nay</a>
+          </div>
+        </div>
+      `
+    );
+  }
+
+  function initThreeRegionsExplorer() {
+    const container = document.getElementById('x-three-regions-root');
+    const searchInput = document.getElementById('x-beach-search');
+    if (!container) return;
+
+    function renderAllRegions(filterText) {
+      const q = normalizeText((filterText || '').trim());
+
+      const html = DATA.REGIONS_3_PARTS.map((reg) => {
+        const groupsHtml = reg.groups
+          .map((grp) => {
+            const matchedBeaches = grp.beaches.filter((b) => {
+              if (!q) return true;
+              const hay = normalizeText(`${b.name} ${b.province} ${b.shortTag} ${b.beauty} ${b.culture} ${b.cuisine} ${grp.title} ${reg.title}`);
+              return hay.includes(q);
+            });
+            if (!matchedBeaches.length) return '';
+
+            return `
+              <div class="x-grp-block" id="${grp.id}">
+                <div class="x-grp-head">
+                  <div>
+                    <h3>${grp.title}</h3>
+                    <p>${grp.summary}</p>
+                  </div>
+                  <span class="x-grp-badge">${grp.badge}</span>
+                </div>
+
+                <div class="x-beach-grid">
+                  ${matchedBeaches
+                    .map(
+                      (b) => `
+                    <article class="x-beach-card" data-beach-id="${b.id}">
+                      <div class="x-beach-media">
+                        <img src="${b.image}" alt="${b.name}" loading="lazy" />
+                        <span class="x-beach-prov">${b.province}</span>
+                        <span class="x-beach-era-pill">${b.historyCompare.oldEra}</span>
+                      </div>
+                      <div class="x-beach-body">
+                        <h4 class="x-beach-title">${b.name}</h4>
+                        <p class="x-beach-short">${b.shortTag}</p>
+                        <p class="x-beach-desc">${b.beauty}</p>
+                        ${b.warning ? `<div class="x-warn-note" style="margin:0">⚠️ Có ghềnh đá — lưu ý khi tắm</div>` : ''}
+                        <div class="x-beach-mini-meta">
+                          <div><strong>Văn hóa:</strong> ${b.culture.slice(0, 74)}...</div>
+                          <div><strong>Đặc sản:</strong> ${b.cuisine.slice(0, 70)}...</div>
+                        </div>
+                        <div class="x-beach-footer">
+                          <span class="x-beach-price">${b.budgetRange.split('(')[0].trim()}</span>
+                          <button type="button" class="x-beach-detail-btn" data-open-beach="${b.id}">Xem chi tiết →</button>
+                        </div>
+                      </div>
+                    </article>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        if (!groupsHtml) return '';
+
+        return `
+          <section class="x-region-section" id="${reg.id}">
+            <div class="x-container">
+              <div class="x-reg-banner">
+                <img src="${reg.heroImage}" alt="${reg.title}" class="x-reg-banner-img" loading="lazy" />
+                <div class="x-reg-banner-scrim" aria-hidden="true"></div>
+                <div class="x-reg-banner-content">
+                  <span class="x-reg-part-tag">${reg.partLabel}</span>
+                  <h2>${reg.title}</h2>
+                  <div class="x-reg-banner-sub">${reg.subtitle}</div>
+                  <p>${reg.intro}</p>
+                </div>
+              </div>
+              ${groupsHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      container.innerHTML =
+        html ||
+        `<div class="x-container" style="padding:60px 24px;text-align:center"><p style="color:var(--ink-soft)">Không tìm thấy bãi biển phù hợp với từ khóa "<strong>${filterText}</strong>". Hãy thử nhập: Trà Cổ, Cát Bà, Cửa Lò, Mỹ Khê, Kỳ Co, Vĩnh Hy, Mũi Né, Phú Quốc, Ba Động...</p></div>`;
+
+      container.querySelectorAll('[data-open-beach]').forEach((btn) => {
+        btn.addEventListener('click', () => openBeachDossierModal(btn.dataset.openBeach));
+      });
+    }
+
+    renderAllRegions('');
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        renderAllRegions(searchInput.value);
+      });
+    }
+  }
+
+  /* ========================================================================
+     HERITAGE FAN & CULTURE HUB (VUNG-BIEN.HTML)
+     ======================================================================== */
+  function openCultureModal(id) {
+    const item = DATA.CULTURE_BENTO_ITEMS.find((x) => x.id === id);
+    if (!item) return;
+    Modal.open(
+      `${item.categoryLabel} • ${item.province} • ${item.timing}`,
+      item.title,
+      `
+        <img src="${item.image}" alt="${item.title}" class="x-modal-img" />
+        <p style="margin:0 0 12px;color:#0A2540">${item.fullStory}</p>
+        <div class="x-modal-tip"><strong>Gợi ý trải nghiệm:</strong> ${item.tip}</div>
+        <p style="margin:12px 0 0;font-size:11.5px;color:#64748B">Nguồn: ${item.credit}</p>
+      `
+    );
+  }
+
   function initHeritageFan() {
     const fan = document.getElementById('x-fan-center');
     if (!fan) return;
@@ -401,23 +579,62 @@
     });
   }
 
-  function openCultureModal(id) {
-    const item = DATA.CULTURE_BENTO_ITEMS.find((x) => x.id === id);
-    if (!item) return;
-    Modal.open(
-      `${item.categoryLabel} • ${item.province} • ${item.timing}`,
-      item.title,
-      `
-        <img src="${item.image}" alt="${item.title}" class="x-modal-img" />
-        <p style="margin:0 0 12px;color:#0A0A0A">${item.fullStory}</p>
-        <div class="x-modal-tip"><strong>Gợi ý trải nghiệm:</strong> ${item.tip}</div>
-        <p style="margin:12px 0 0;font-size:11.5px;color:#71717A">Nguồn: ${item.credit}</p>
-      `
-    );
+  function initCultureHub() {
+    const darkRing = document.getElementById('x-dark-ring');
+    const filters = document.getElementById('x-bento-filters');
+    const grid = document.getElementById('x-culture-grid');
+
+    if (darkRing) {
+      const items = DATA.RING_GALLERY.slice(0, 8);
+      const step = 360 / items.length;
+      darkRing.innerHTML = items
+        .map((c, i) => `<div class="x-live-tile" style="transform: rotateY(${i * step}deg) translateZ(150px);"><img src="${c.image}" alt="" /></div>`)
+        .join('');
+    }
+
+    if (!grid || !filters) return;
+    let cat = 'all';
+
+    function renderGrid() {
+      const list = cat === 'all' ? DATA.CULTURE_BENTO_ITEMS : DATA.CULTURE_BENTO_ITEMS.filter((x) => x.category === cat);
+      grid.innerHTML = list
+        .map(
+          (item) => `
+          <article class="x-cul-card" data-id="${item.id}" tabindex="0" role="button">
+            <img src="${item.image}" alt="${item.title}" loading="lazy" />
+            <div class="x-cul-scrim"></div>
+            <div class="x-cul-body">
+              <small>${item.categoryLabel} • ${item.province}</small>
+              <h4>${item.title}</h4>
+              <span>Đọc chi tiết →</span>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      grid.querySelectorAll('.x-cul-card').forEach((card) => {
+        card.addEventListener('click', () => openCultureModal(card.dataset.id));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCultureModal(card.dataset.id); }
+        });
+      });
+    }
+
+    filters.querySelectorAll('.x-filter-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cat = btn.dataset.cat;
+        filters.querySelectorAll('.x-filter-chip').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        renderGrid();
+      });
+    });
+
+    renderGrid();
   }
 
   /* ========================================================================
-     SCENE 5 (00:17–00:23): LIVE STUDIO BUILDER "XƯA & NAY" (STEPS 01–04)
+     PAGE XUA-NAY.HTML: LIVE STUDIO BUILDER "XƯA & NAY" (8 STORIES)
      ======================================================================== */
   function initStudioBeforeAfter() {
     const tabsWrap = document.getElementById('x-studio-tabs');
@@ -524,7 +741,6 @@
     renderStory();
     setSplit(50);
 
-    // Populate 5-province comparison timeline grid on xua-nay.html
     const tlGrid = document.getElementById('x-timeline-grid');
     if (tlGrid) {
       tlGrid.innerHTML = DATA.BEFORE_AFTER_STORIES.map(
@@ -544,241 +760,7 @@
   }
 
   /* ========================================================================
-     SCENE 6 (00:24–00:27): FULL-BLEED DARK "UỐN THEO Ý BẠN" PLAYGROUND
-     ======================================================================== */
-  function initWarpPlayground() {
-    const panorama = document.getElementById('x-warp-panorama');
-    const modesWrap = document.getElementById('x-warp-modes');
-    const slider = document.getElementById('x-warp-slider');
-    const valEl = document.getElementById('x-warp-val');
-    const turb = document.getElementById('x-wave-turb');
-    const disp = document.getElementById('x-wave-disp');
-    if (!panorama || !modesWrap || !slider) return;
-
-    const cardsData = [
-      { title: 'Vịnh Hạ Long & Trà Cổ', loc: 'Quảng Ninh', desc: '2.000 đảo đá vôi & bờ cát 17 km cực Đông Bắc', img: 'images/hero_bien_bac.jpg' },
-      { title: 'Đảo Ngọc Cát Bà', loc: 'TP. Hải Phòng', desc: 'Cáp treo 3.955 m & Vịnh Lan Hạ xanh lục bảo', img: 'images/haiphong_nay.jpg' },
-      { title: 'Biển Vô Cực Đồng Châu', loc: 'Hưng Yên', desc: 'Chòi gỗ canh ngao đón bình minh trên bãi triều', img: 'images/hungyen_nay.jpg' },
-      { title: 'Nhà Thờ Đổ & Sầm Sơn', loc: 'Ninh Bình • Thanh Hóa', desc: 'Chứng tích 1797 & Quảng trường biển 15 ha', img: 'images/thanhhoa_nay.jpg' }
-    ];
-
-    panorama.innerHTML = cardsData
-      .map(
-        (c) => `
-        <article class="x-warp-card">
-          <img src="${c.img}" alt="${c.title}" loading="lazy" />
-          <div class="x-warp-prism"></div>
-          <div class="x-warp-shade"></div>
-          <div class="x-warp-meta">
-            <small>${c.loc}</small>
-            <h3>${c.title}</h3>
-            <p>${c.desc}</p>
-          </div>
-        </article>
-      `
-      )
-      .join('');
-
-    const cards = Array.from(panorama.querySelectorAll('.x-warp-card'));
-    let mode = 'prism';
-    let intensity = 39;
-
-    function update() {
-      const r = mode === 'off' ? 0 : intensity / 100;
-      if (valEl) valEl.textContent = `${mode === 'off' ? 0 : intensity}%`;
-      if (turb && disp) {
-        turb.setAttribute('baseFrequency', `${(0.008 + r * 0.015).toFixed(4)} ${(0.016 + r * 0.026).toFixed(4)}`);
-        disp.setAttribute('scale', String(mode === 'wave' ? Math.round(r * 26) : 0));
-      }
-
-      cards.forEach((card, i) => {
-        const prism = card.querySelector('.x-warp-prism');
-        card.style.filter = 'none';
-        card.style.transform = 'none';
-        card.style.boxShadow = 'none';
-        if (prism) prism.style.opacity = '0';
-
-        if (mode === 'off' || r === 0) return;
-        const curveAngle = (i - 1.5) * 14 * r;
-
-        if (mode === 'glow') {
-          card.style.filter = `brightness(${(1 + r * 0.4).toFixed(2)}) saturate(${(1 + r * 0.65).toFixed(2)})`;
-          card.style.boxShadow = `0 0 ${Math.round(r * 34)}px rgba(255, 255, 255, ${(0.18 + r * 0.28).toFixed(2)})`;
-        } else if (mode === 'prism') {
-          card.style.filter = `hue-rotate(${Math.round(r * 55 * (i % 2 === 0 ? 1 : -1))}deg) saturate(${(1 + r * 0.95).toFixed(2)})`;
-          card.style.transform = `perspective(1100px) rotateY(${curveAngle.toFixed(1)}deg)`;
-          if (prism) {
-            prism.style.opacity = '1';
-            prism.style.background = `linear-gradient(130deg, rgba(56,189,248,${(r * 0.32).toFixed(2)}), transparent 48%, rgba(244,114,182,${(r * 0.32).toFixed(2)}))`;
-          }
-        } else if (mode === 'wave') {
-          card.style.transform = `perspective(1000px) rotateY(${(curveAngle * 1.4).toFixed(1)}deg) scale(${(1 + r * 0.04).toFixed(3)})`;
-          card.style.filter = 'url(#x-wave-filter)';
-        }
-      });
-    }
-
-    modesWrap.querySelectorAll('.x-dock-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        mode = btn.dataset.mode;
-        modesWrap.querySelectorAll('.x-dock-btn').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        update();
-      });
-    });
-
-    slider.addEventListener('input', () => {
-      intensity = parseInt(slider.value, 10);
-      if (mode === 'off' && intensity > 0) {
-        mode = 'prism';
-        modesWrap.querySelectorAll('.x-dock-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.mode === 'prism'));
-      }
-      update();
-    });
-
-    update();
-  }
-
-  /* ========================================================================
-     SCENE 7 (00:28–00:33): "NHẮN MỘT CÂU -> BIỂN BẮC LO"
-     ======================================================================== */
-  function initConcierge() {
-    const msgs = document.getElementById('x-chat-messages');
-    const chips = document.getElementById('x-chat-chips');
-    const form = document.getElementById('x-chat-form');
-    const input = document.getElementById('x-chat-input');
-    const liveRing = document.getElementById('x-live-ring');
-    const inspector = document.getElementById('x-live-inspector');
-    if (!msgs || !form || !inspector) return;
-
-    if (liveRing) {
-      const subset = DATA.RING_GALLERY.slice(0, 8);
-      const step = 360 / subset.length;
-      liveRing.innerHTML = subset
-        .map((c, i) => `<div class="x-live-tile" style="transform: rotateY(${i * step}deg) translateZ(145px);"><img src="${c.image}" alt="" /></div>`)
-        .join('');
-    }
-
-    function addMsg(text, who) {
-      const d = document.createElement('div');
-      d.className = `x-msg ${who}`;
-      d.textContent = text;
-      msgs.appendChild(d);
-      msgs.scrollTop = msgs.scrollHeight;
-    }
-
-    function updateInspector(query, reply) {
-      inspector.innerHTML = `
-        <small>Kết quả đồng bộ trực tiếp</small>
-        <h4>${query}</h4>
-        <p>${reply.split('\n').slice(0, 3).join('<br/>')}</p>
-      `;
-    }
-
-    function ask(q) {
-      const text = (q || '').trim();
-      if (!text) return;
-      addMsg(text, 'user');
-      setTimeout(() => {
-        const ans = DATA.generateBotReply(text);
-        addMsg(ans, 'bot');
-        updateInspector(text, ans);
-      }, 260);
-    }
-
-    const intro = 'Xin chào! Mình là Trợ lý AI của Văn Hoá & Du Lịch vùng biển Bắc. Nhắn một câu hỏi hoặc chọn nhanh gợi ý bên dưới để xem ngay lịch trình & bảng giá 2026.';
-    addMsg(intro, 'bot');
-    updateInspector('Gợi ý lịch trình 2N1Đ Cát Bà dưới 3 triệu?', DATA.generateBotReply('Gợi ý lịch trình 2N1Đ Cát Bà dưới 3 triệu?'));
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      ask(input.value);
-      input.value = '';
-    });
-    if (chips) {
-      chips.querySelectorAll('.x-qchip').forEach((c) => c.addEventListener('click', () => ask(c.dataset.q)));
-    }
-  }
-
-  /* ========================================================================
-     SCENE 8 (00:34–00:36): CENTER IPHONE SCROLLABLE PREVIEW
-     ======================================================================== */
-  function initPhoneFeed() {
-    const feed = document.getElementById('x-phone-feed');
-    if (!feed) return;
-    feed.innerHTML = DATA.PROVINCES.map(
-      (p) => `
-      <div class="x-pf-card">
-        <img src="${p.heroImage}" alt="${p.name}" loading="lazy" />
-        <div class="x-pf-body">
-          <small>${p.order} • ${p.mergerNote}</small>
-          <strong>${p.name}</strong>
-          <p>${p.costGuide.summary}</p>
-        </div>
-      </div>
-    `
-    ).join('');
-  }
-
-  /* ========================================================================
-     SCENE 9 (00:37–00:38): 3D DARK RING + CLICKABLE CULTURAL GRID
-     ======================================================================== */
-  function initCultureHub() {
-    const darkRing = document.getElementById('x-dark-ring');
-    const filters = document.getElementById('x-bento-filters');
-    const grid = document.getElementById('x-culture-grid');
-
-    if (darkRing) {
-      const items = DATA.RING_GALLERY.slice(0, 8);
-      const step = 360 / items.length;
-      darkRing.innerHTML = items
-        .map((c, i) => `<div class="x-live-tile" style="transform: rotateY(${i * step}deg) translateZ(150px);"><img src="${c.image}" alt="" /></div>`)
-        .join('');
-    }
-
-    if (!grid || !filters) return;
-    let cat = 'all';
-
-    function renderGrid() {
-      const list = cat === 'all' ? DATA.CULTURE_BENTO_ITEMS : DATA.CULTURE_BENTO_ITEMS.filter((x) => x.category === cat);
-      grid.innerHTML = list
-        .map(
-          (item) => `
-          <article class="x-cul-card" data-id="${item.id}" tabindex="0" role="button">
-            <img src="${item.image}" alt="${item.title}" loading="lazy" />
-            <div class="x-cul-scrim"></div>
-            <div class="x-cul-body">
-              <small>${item.categoryLabel} • ${item.province}</small>
-              <h4>${item.title}</h4>
-              <span>Đọc chi tiết →</span>
-            </div>
-          </article>
-        `
-        )
-        .join('');
-
-      grid.querySelectorAll('.x-cul-card').forEach((card) => {
-        card.addEventListener('click', () => openCultureModal(card.dataset.id));
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCultureModal(card.dataset.id); }
-        });
-      });
-    }
-
-    filters.querySelectorAll('.x-filter-chip').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        cat = btn.dataset.cat;
-        filters.querySelectorAll('.x-filter-chip').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        renderGrid();
-      });
-    });
-
-    renderGrid();
-  }
-
-  /* ========================================================================
-     SCENE 10 (00:39–00:40): 3-COLUMN PRICING + SMART BUDGET CALCULATOR
+     PAGE CHI-PHI.HTML: 3-COLUMN PRICING + SMART BUDGET CALCULATOR (12 ROUTES)
      ======================================================================== */
   function initPricingAndCalculator() {
     const pricingGrid = document.getElementById('x-pricing-grid');
@@ -794,11 +776,11 @@
     const resultEl = document.getElementById('calc-result');
     if (!pricingGrid || !drawer || !routeSel || !addonsWrap || !resultEl) return;
 
-    let routeId = DATA.CALCULATOR_ROUTES[2].id;
-    let days = 2;
+    let routeId = DATA.CALCULATOR_ROUTES[5].id; // Default Duyên hải Trung Bộ
+    let days = 3;
     let style = 'trung-binh';
     let guests = 2;
-    let checked = new Set(DATA.CALCULATOR_ROUTES[2].defaultAddons);
+    let checked = new Set(DATA.CALCULATOR_ROUTES[5].defaultAddons);
 
     pricingGrid.innerHTML = DATA.PRICING_COLUMNS.map(
       (col) => `
@@ -942,15 +924,14 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     initNavAndTransparency();
+    initFloatingChatbot();
     initHeroScatter();
     initRingAndIsometric();
-    initProvinceStepper();
-    initHeritageFan();
-    initStudioBeforeAfter();
-    initWarpPlayground();
-    initConcierge();
     initPhoneFeed();
+    initThreeRegionsExplorer();
+    initHeritageFan();
     initCultureHub();
+    initStudioBeforeAfter();
     initPricingAndCalculator();
   });
 })();
